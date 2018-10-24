@@ -1,0 +1,15 @@
+{
+  "status_code": 200,
+  "server": "nginx/1.1.19",
+  "last-modified": "Mon, 10 Sep 2018 12:26:34 GMT",
+  "expires": "Sat, 02 Nov 2019 18:54:54 GMT",
+  "content-type": "text/html",
+  "content-length": "1570",
+  "connection": "keep-alive",
+  "cache-control": "no-cache",
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
+  "access-control-allow-headers": "authorization",
+  "access-control-allow-aredentials": "true",
+  "accept-ranges": "bytes"
+}

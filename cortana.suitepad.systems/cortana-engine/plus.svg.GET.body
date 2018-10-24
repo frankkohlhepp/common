@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16px" height="17px" viewBox="0 0 16 17" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+    <defs>
+        <path d="M11.3547944,11 L11.3547944,3.64520563 L12.6138912,3.64520563 L12.6138912,11 L19.9686856,11 L19.9686856,12.2590969 L12.6138912,12.2590969 L12.6138912,19.6138912 L11.3547944,19.6138912 L11.3547944,12.2590969 L4,12.2590969 L4,11 L11.3547944,11 Z" id="path-1"></path>
+    </defs>
+    <g id="Symbols" stroke="none" stroke-width="1" fill="none" fill-rule="evenodd">
+        <g id="icon/plus" transform="translate(-4.000000, -3.000000)">
+            <mask id="mask-2" fill="white">
+                <use xlink:href="#path-1"></use>
+            </mask>
+            <use id="Combined-Shape" fill="#000000" xlink:href="#path-1"></use>
+        </g>
+    </g>
+</svg>

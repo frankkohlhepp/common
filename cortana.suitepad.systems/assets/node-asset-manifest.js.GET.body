@@ -1,0 +1,6 @@
+/* eslint-disable */
+define('dummy/config/node-asset-manifest', function() {
+  return {
+    default: {"bundles":{"cortana-engine":{"assets":[{"uri":"/engines-dist/cortana-engine/config/environment-dfb575aa8212223d258f3bbba057f7f0.js","type":"js"}]}}}
+  };
+});

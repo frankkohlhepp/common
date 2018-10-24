@@ -1,0 +1,4398 @@
+'use strict';
+
+
+
+;define("dummy/adapters/application", ["exports", "cortana-engine/adapters/application"], function (_exports, _application) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _application.default;
+    }
+  });
+});
+;define("dummy/adapters/charlotte/translation", ["exports", "cortana-engine/adapters/charlotte/translation"], function (_exports, _translation) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _translation.default;
+    }
+  });
+});
+;define("dummy/adapters/config-tv-channel", ["exports", "cortana-engine/adapters/config-tv-channel"], function (_exports, _configTvChannel) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _configTvChannel.default;
+    }
+  });
+});
+;define("dummy/adapters/tv-channel", ["exports", "cortana-engine/adapters/tv-channel"], function (_exports, _tvChannel) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _tvChannel.default;
+    }
+  });
+});
+;define("dummy/app", ["exports", "dummy/resolver", "ember-load-initializers", "dummy/config/environment"], function (_exports, _resolver, _emberLoadInitializers, _environment) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var App = Ember.Application.extend({
+    modulePrefix: _environment.default.modulePrefix,
+    podModulePrefix: _environment.default.podModulePrefix,
+    Resolver: _resolver.default,
+    // eslint-disable-next-line ember/avoid-leaking-state-in-ember-objects
+    engines: {
+      cortanaEngine: {
+        dependencies: {
+          services: ["session", "store", "raven", "intl"]
+        }
+      }
+    }
+  });
+  (0, _emberLoadInitializers.default)(App, _environment.default.modulePrefix);
+  var _default = App;
+  _exports.default = _default;
+});
+;define("dummy/authenticators/device", ["exports", "cortana-engine/authenticators/device"], function (_exports, _device) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _device.default;
+    }
+  });
+});
+;define("dummy/cldrs/ar", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  /*jslint eqeq: true*/
+  var _default = [{
+    "locale": "ar",
+    "pluralRuleFunction": function pluralRuleFunction(n, ord) {
+      var s = String(n).split("."),
+          t0 = Number(s[0]) == n,
+          n100 = t0 && s[0].slice(-2);
+      if (ord) return "other";
+      return n == 0 ? "zero" : n == 1 ? "one" : n == 2 ? "two" : n100 >= 3 && n100 <= 10 ? "few" : n100 >= 11 && n100 <= 99 ? "many" : "other";
+    },
+    "fields": {
+      "year": {
+        "displayName": "السنة",
+        "relative": {
+          "0": "السنة الحالية",
+          "1": "السنة التالية",
+          "-1": "السنة الماضية"
+        },
+        "relativeTime": {
+          "future": {
+            "zero": "خلال {0} سنة",
+            "one": "خلال سنة واحدة",
+            "two": "خلال سنتين",
+            "few": "خلال {0} سنوات",
+            "many": "خلال {0} سنة",
+            "other": "خلال {0} سنة"
+          },
+          "past": {
+            "zero": "قبل {0} سنة",
+            "one": "قبل سنة واحدة",
+            "two": "قبل سنتين",
+            "few": "قبل {0} سنوات",
+            "many": "قبل {0} سنة",
+            "other": "قبل {0} سنة"
+          }
+        }
+      },
+      "month": {
+        "displayName": "الشهر",
+        "relative": {
+          "0": "هذا الشهر",
+          "1": "الشهر التالي",
+          "-1": "الشهر الماضي"
+        },
+        "relativeTime": {
+          "future": {
+            "zero": "خلال {0} شهر",
+            "one": "خلال شهر واحد",
+            "two": "خلال شهرين",
+            "few": "خلال {0} أشهر",
+            "many": "خلال {0} شهرًا",
+            "other": "خلال {0} شهر"
+          },
+          "past": {
+            "zero": "قبل {0} شهر",
+            "one": "قبل شهر واحد",
+            "two": "قبل شهرين",
+            "few": "قبل {0} أشهر",
+            "many": "قبل {0} شهرًا",
+            "other": "قبل {0} شهر"
+          }
+        }
+      },
+      "day": {
+        "displayName": "يوم",
+        "relative": {
+          "0": "اليوم",
+          "1": "غدًا",
+          "2": "بعد الغد",
+          "-2": "أول أمس",
+          "-1": "أمس"
+        },
+        "relativeTime": {
+          "future": {
+            "zero": "خلال {0} يوم",
+            "one": "خلال يوم واحد",
+            "two": "خلال يومين",
+            "few": "خلال {0} أيام",
+            "many": "خلال {0} يومًا",
+            "other": "خلال {0} يوم"
+          },
+          "past": {
+            "zero": "قبل {0} يوم",
+            "one": "قبل يوم واحد",
+            "two": "قبل يومين",
+            "few": "قبل {0} أيام",
+            "many": "قبل {0} يومًا",
+            "other": "قبل {0} يوم"
+          }
+        }
+      },
+      "hour": {
+        "displayName": "الساعات",
+        "relativeTime": {
+          "future": {
+            "zero": "خلال {0} ساعة",
+            "one": "خلال ساعة واحدة",
+            "two": "خلال ساعتين",
+            "few": "خلال {0} ساعات",
+            "many": "خلال {0} ساعة",
+            "other": "خلال {0} ساعة"
+          },
+          "past": {
+            "zero": "قبل {0} ساعة",
+            "one": "قبل ساعة واحدة",
+            "two": "قبل ساعتين",
+            "few": "قبل {0} ساعات",
+            "many": "قبل {0} ساعة",
+            "other": "قبل {0} ساعة"
+          }
+        }
+      },
+      "minute": {
+        "displayName": "الدقائق",
+        "relativeTime": {
+          "future": {
+            "zero": "خلال {0} دقيقة",
+            "one": "خلال دقيقة واحدة",
+            "two": "خلال دقيقتين",
+            "few": "خلال {0} دقائق",
+            "many": "خلال {0} دقيقة",
+            "other": "خلال {0} دقيقة"
+          },
+          "past": {
+            "zero": "قبل {0} دقيقة",
+            "one": "قبل دقيقة واحدة",
+            "two": "قبل دقيقتين",
+            "few": "قبل {0} دقائق",
+            "many": "قبل {0} دقيقة",
+            "other": "قبل {0} دقيقة"
+          }
+        }
+      },
+      "second": {
+        "displayName": "الثواني",
+        "relative": {
+          "0": "الآن"
+        },
+        "relativeTime": {
+          "future": {
+            "zero": "خلال {0} ثانية",
+            "one": "خلال ثانية واحدة",
+            "two": "خلال ثانيتين",
+            "few": "خلال {0} ثوانِ",
+            "many": "خلال {0} ثانية",
+            "other": "خلال {0} ثانية"
+          },
+          "past": {
+            "zero": "قبل {0} ثانية",
+            "one": "قبل ثانية واحدة",
+            "two": "قبل ثانيتين",
+            "few": "قبل {0} ثوانِ",
+            "many": "قبل {0} ثانية",
+            "other": "قبل {0} ثانية"
+          }
+        }
+      }
+    }
+  }];
+  _exports.default = _default;
+});
+;define("dummy/cldrs/da", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  /*jslint eqeq: true*/
+  var _default = [{
+    "locale": "da",
+    "pluralRuleFunction": function pluralRuleFunction(n, ord) {
+      var s = String(n).split("."),
+          i = s[0],
+          t0 = Number(s[0]) == n;
+      if (ord) return "other";
+      return n == 1 || !t0 && (i == 0 || i == 1) ? "one" : "other";
+    },
+    "fields": {
+      "year": {
+        "displayName": "år",
+        "relative": {
+          "0": "i år",
+          "1": "næste år",
+          "-1": "sidste år"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "om {0} år",
+            "other": "om {0} år"
+          },
+          "past": {
+            "one": "for {0} år siden",
+            "other": "for {0} år siden"
+          }
+        }
+      },
+      "month": {
+        "displayName": "måned",
+        "relative": {
+          "0": "denne måned",
+          "1": "næste måned",
+          "-1": "sidste måned"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "om {0} måned",
+            "other": "om {0} måneder"
+          },
+          "past": {
+            "one": "for {0} måned siden",
+            "other": "for {0} måneder siden"
+          }
+        }
+      },
+      "day": {
+        "displayName": "dag",
+        "relative": {
+          "0": "i dag",
+          "1": "i morgen",
+          "2": "i overmorgen",
+          "-2": "i forgårs",
+          "-1": "i går"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "om {0} dag",
+            "other": "om {0} dage"
+          },
+          "past": {
+            "one": "for {0} dag siden",
+            "other": "for {0} dage siden"
+          }
+        }
+      },
+      "hour": {
+        "displayName": "time",
+        "relativeTime": {
+          "future": {
+            "one": "om {0} time",
+            "other": "om {0} timer"
+          },
+          "past": {
+            "one": "for {0} time siden",
+            "other": "for {0} timer siden"
+          }
+        }
+      },
+      "minute": {
+        "displayName": "minut",
+        "relativeTime": {
+          "future": {
+            "one": "om {0} minut",
+            "other": "om {0} minutter"
+          },
+          "past": {
+            "one": "for {0} minut siden",
+            "other": "for {0} minutter siden"
+          }
+        }
+      },
+      "second": {
+        "displayName": "sekund",
+        "relative": {
+          "0": "nu"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "om {0} sekund",
+            "other": "om {0} sekunder"
+          },
+          "past": {
+            "one": "for {0} sekund siden",
+            "other": "for {0} sekunder siden"
+          }
+        }
+      }
+    }
+  }];
+  _exports.default = _default;
+});
+;define("dummy/cldrs/de", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  /*jslint eqeq: true*/
+  var _default = [{
+    "locale": "de",
+    "pluralRuleFunction": function pluralRuleFunction(n, ord) {
+      var s = String(n).split("."),
+          v0 = !s[1];
+      if (ord) return "other";
+      return n == 1 && v0 ? "one" : "other";
+    },
+    "fields": {
+      "year": {
+        "displayName": "Jahr",
+        "relative": {
+          "0": "dieses Jahr",
+          "1": "nächstes Jahr",
+          "-1": "letztes Jahr"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "in {0} Jahr",
+            "other": "in {0} Jahren"
+          },
+          "past": {
+            "one": "vor {0} Jahr",
+            "other": "vor {0} Jahren"
+          }
+        }
+      },
+      "month": {
+        "displayName": "Monat",
+        "relative": {
+          "0": "diesen Monat",
+          "1": "nächsten Monat",
+          "-1": "letzten Monat"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "in {0} Monat",
+            "other": "in {0} Monaten"
+          },
+          "past": {
+            "one": "vor {0} Monat",
+            "other": "vor {0} Monaten"
+          }
+        }
+      },
+      "day": {
+        "displayName": "Tag",
+        "relative": {
+          "0": "heute",
+          "1": "morgen",
+          "2": "übermorgen",
+          "-2": "vorgestern",
+          "-1": "gestern"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "in {0} Tag",
+            "other": "in {0} Tagen"
+          },
+          "past": {
+            "one": "vor {0} Tag",
+            "other": "vor {0} Tagen"
+          }
+        }
+      },
+      "hour": {
+        "displayName": "Stunde",
+        "relativeTime": {
+          "future": {
+            "one": "in {0} Stunde",
+            "other": "in {0} Stunden"
+          },
+          "past": {
+            "one": "vor {0} Stunde",
+            "other": "vor {0} Stunden"
+          }
+        }
+      },
+      "minute": {
+        "displayName": "Minute",
+        "relativeTime": {
+          "future": {
+            "one": "in {0} Minute",
+            "other": "in {0} Minuten"
+          },
+          "past": {
+            "one": "vor {0} Minute",
+            "other": "vor {0} Minuten"
+          }
+        }
+      },
+      "second": {
+        "displayName": "Sekunde",
+        "relative": {
+          "0": "jetzt"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "in {0} Sekunde",
+            "other": "in {0} Sekunden"
+          },
+          "past": {
+            "one": "vor {0} Sekunde",
+            "other": "vor {0} Sekunden"
+          }
+        }
+      }
+    }
+  }];
+  _exports.default = _default;
+});
+;define("dummy/cldrs/en", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  /*jslint eqeq: true*/
+  var _default = [{
+    "locale": "en",
+    "pluralRuleFunction": function pluralRuleFunction(n, ord) {
+      var s = String(n).split("."),
+          v0 = !s[1],
+          t0 = Number(s[0]) == n,
+          n10 = t0 && s[0].slice(-1),
+          n100 = t0 && s[0].slice(-2);
+      if (ord) return n10 == 1 && n100 != 11 ? "one" : n10 == 2 && n100 != 12 ? "two" : n10 == 3 && n100 != 13 ? "few" : "other";
+      return n == 1 && v0 ? "one" : "other";
+    },
+    "fields": {
+      "year": {
+        "displayName": "year",
+        "relative": {
+          "0": "this year",
+          "1": "next year",
+          "-1": "last year"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "in {0} year",
+            "other": "in {0} years"
+          },
+          "past": {
+            "one": "{0} year ago",
+            "other": "{0} years ago"
+          }
+        }
+      },
+      "month": {
+        "displayName": "month",
+        "relative": {
+          "0": "this month",
+          "1": "next month",
+          "-1": "last month"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "in {0} month",
+            "other": "in {0} months"
+          },
+          "past": {
+            "one": "{0} month ago",
+            "other": "{0} months ago"
+          }
+        }
+      },
+      "day": {
+        "displayName": "day",
+        "relative": {
+          "0": "today",
+          "1": "tomorrow",
+          "-1": "yesterday"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "in {0} day",
+            "other": "in {0} days"
+          },
+          "past": {
+            "one": "{0} day ago",
+            "other": "{0} days ago"
+          }
+        }
+      },
+      "hour": {
+        "displayName": "hour",
+        "relativeTime": {
+          "future": {
+            "one": "in {0} hour",
+            "other": "in {0} hours"
+          },
+          "past": {
+            "one": "{0} hour ago",
+            "other": "{0} hours ago"
+          }
+        }
+      },
+      "minute": {
+        "displayName": "minute",
+        "relativeTime": {
+          "future": {
+            "one": "in {0} minute",
+            "other": "in {0} minutes"
+          },
+          "past": {
+            "one": "{0} minute ago",
+            "other": "{0} minutes ago"
+          }
+        }
+      },
+      "second": {
+        "displayName": "second",
+        "relative": {
+          "0": "now"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "in {0} second",
+            "other": "in {0} seconds"
+          },
+          "past": {
+            "one": "{0} second ago",
+            "other": "{0} seconds ago"
+          }
+        }
+      }
+    }
+  }];
+  _exports.default = _default;
+});
+;define("dummy/cldrs/it", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  /*jslint eqeq: true*/
+  var _default = [{
+    "locale": "it",
+    "pluralRuleFunction": function pluralRuleFunction(n, ord) {
+      var s = String(n).split("."),
+          v0 = !s[1];
+      if (ord) return n == 11 || n == 8 || n == 80 || n == 800 ? "many" : "other";
+      return n == 1 && v0 ? "one" : "other";
+    },
+    "fields": {
+      "year": {
+        "displayName": "anno",
+        "relative": {
+          "0": "quest’anno",
+          "1": "anno prossimo",
+          "-1": "anno scorso"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "tra {0} anno",
+            "other": "tra {0} anni"
+          },
+          "past": {
+            "one": "{0} anno fa",
+            "other": "{0} anni fa"
+          }
+        }
+      },
+      "month": {
+        "displayName": "mese",
+        "relative": {
+          "0": "questo mese",
+          "1": "mese prossimo",
+          "-1": "mese scorso"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "tra {0} mese",
+            "other": "tra {0} mesi"
+          },
+          "past": {
+            "one": "{0} mese fa",
+            "other": "{0} mesi fa"
+          }
+        }
+      },
+      "day": {
+        "displayName": "giorno",
+        "relative": {
+          "0": "oggi",
+          "1": "domani",
+          "2": "dopodomani",
+          "-2": "l’altro ieri",
+          "-1": "ieri"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "tra {0} giorno",
+            "other": "tra {0} giorni"
+          },
+          "past": {
+            "one": "{0} giorno fa",
+            "other": "{0} giorni fa"
+          }
+        }
+      },
+      "hour": {
+        "displayName": "ora",
+        "relativeTime": {
+          "future": {
+            "one": "tra {0} ora",
+            "other": "tra {0} ore"
+          },
+          "past": {
+            "one": "{0} ora fa",
+            "other": "{0} ore fa"
+          }
+        }
+      },
+      "minute": {
+        "displayName": "minuto",
+        "relativeTime": {
+          "future": {
+            "one": "tra {0} minuto",
+            "other": "tra {0} minuti"
+          },
+          "past": {
+            "one": "{0} minuto fa",
+            "other": "{0} minuti fa"
+          }
+        }
+      },
+      "second": {
+        "displayName": "Secondo",
+        "relative": {
+          "0": "ora"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "tra {0} secondo",
+            "other": "tra {0} secondi"
+          },
+          "past": {
+            "one": "{0} secondo fa",
+            "other": "{0} secondi fa"
+          }
+        }
+      }
+    }
+  }];
+  _exports.default = _default;
+});
+;define("dummy/cldrs/nl", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  /*jslint eqeq: true*/
+  var _default = [{
+    "locale": "nl",
+    "pluralRuleFunction": function pluralRuleFunction(n, ord) {
+      var s = String(n).split("."),
+          v0 = !s[1];
+      if (ord) return "other";
+      return n == 1 && v0 ? "one" : "other";
+    },
+    "fields": {
+      "year": {
+        "displayName": "jaar",
+        "relative": {
+          "0": "dit jaar",
+          "1": "volgend jaar",
+          "-1": "vorig jaar"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "over {0} jaar",
+            "other": "over {0} jaar"
+          },
+          "past": {
+            "one": "{0} jaar geleden",
+            "other": "{0} jaar geleden"
+          }
+        }
+      },
+      "month": {
+        "displayName": "maand",
+        "relative": {
+          "0": "deze maand",
+          "1": "volgende maand",
+          "-1": "vorige maand"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "over {0} maand",
+            "other": "over {0} maanden"
+          },
+          "past": {
+            "one": "{0} maand geleden",
+            "other": "{0} maanden geleden"
+          }
+        }
+      },
+      "day": {
+        "displayName": "dag",
+        "relative": {
+          "0": "vandaag",
+          "1": "morgen",
+          "2": "overmorgen",
+          "-2": "eergisteren",
+          "-1": "gisteren"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "over {0} dag",
+            "other": "over {0} dagen"
+          },
+          "past": {
+            "one": "{0} dag geleden",
+            "other": "{0} dagen geleden"
+          }
+        }
+      },
+      "hour": {
+        "displayName": "Uur",
+        "relativeTime": {
+          "future": {
+            "one": "over {0} uur",
+            "other": "over {0} uur"
+          },
+          "past": {
+            "one": "{0} uur geleden",
+            "other": "{0} uur geleden"
+          }
+        }
+      },
+      "minute": {
+        "displayName": "minuut",
+        "relativeTime": {
+          "future": {
+            "one": "over {0} minuut",
+            "other": "over {0} minuten"
+          },
+          "past": {
+            "one": "{0} minuut geleden",
+            "other": "{0} minuten geleden"
+          }
+        }
+      },
+      "second": {
+        "displayName": "seconde",
+        "relative": {
+          "0": "nu"
+        },
+        "relativeTime": {
+          "future": {
+            "one": "over {0} seconde",
+            "other": "over {0} seconden"
+          },
+          "past": {
+            "one": "{0} seconde geleden",
+            "other": "{0} seconden geleden"
+          }
+        }
+      }
+    }
+  }];
+  _exports.default = _default;
+});
+;define("dummy/components/basic-dropdown", ["exports", "ember-basic-dropdown/components/basic-dropdown"], function (_exports, _basicDropdown) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _basicDropdown.default;
+    }
+  });
+});
+;define("dummy/components/basic-dropdown/content-element", ["exports", "ember-basic-dropdown/components/basic-dropdown/content-element"], function (_exports, _contentElement) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _contentElement.default;
+    }
+  });
+});
+;define("dummy/components/basic-dropdown/content", ["exports", "ember-basic-dropdown/components/basic-dropdown/content"], function (_exports, _content) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _content.default;
+    }
+  });
+});
+;define("dummy/components/basic-dropdown/trigger", ["exports", "ember-basic-dropdown/components/basic-dropdown/trigger"], function (_exports, _trigger) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _trigger.default;
+    }
+  });
+});
+;define("dummy/components/chromecast-section/step", ["exports", "cortana-engine/components/chromecast-section/step"], function (_exports, _step) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _step.default;
+    }
+  });
+});
+;define("dummy/components/display-error", ["exports", "cortana-engine/components/display-error"], function (_exports, _displayError) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _displayError.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-annotation", ["exports", "ember-freestyle/components/freestyle-annotation"], function (_exports, _freestyleAnnotation) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleAnnotation.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-collection", ["exports", "ember-freestyle/components/freestyle-collection"], function (_exports, _freestyleCollection) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleCollection.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-dynamic-input-select-option", ["exports", "ember-freestyle/components/freestyle-dynamic-input-select-option"], function (_exports, _freestyleDynamicInputSelectOption) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleDynamicInputSelectOption.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-dynamic-input", ["exports", "ember-freestyle/components/freestyle-dynamic-input"], function (_exports, _freestyleDynamicInput) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleDynamicInput.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-dynamic", ["exports", "ember-freestyle/components/freestyle-dynamic"], function (_exports, _freestyleDynamic) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleDynamic.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-guide", ["exports", "ember-freestyle/components/freestyle-guide"], function (_exports, _freestyleGuide) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleGuide.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-menu", ["exports", "ember-freestyle/components/freestyle-menu"], function (_exports, _freestyleMenu) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleMenu.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-note", ["exports", "ember-freestyle/components/freestyle-note"], function (_exports, _freestyleNote) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleNote.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-notes", ["exports", "ember-freestyle/components/freestyle-notes"], function (_exports, _freestyleNotes) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleNotes.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-palette-item", ["exports", "ember-freestyle/components/freestyle-palette-item"], function (_exports, _freestylePaletteItem) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestylePaletteItem.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-palette", ["exports", "ember-freestyle/components/freestyle-palette"], function (_exports, _freestylePalette) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestylePalette.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-section", ["exports", "ember-freestyle/components/freestyle-section"], function (_exports, _freestyleSection) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleSection.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-showdown-content", ["exports", "ember-freestyle/components/freestyle-showdown-content"], function (_exports, _freestyleShowdownContent) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleShowdownContent.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-snippet", ["exports", "ember-freestyle/components/freestyle-snippet"], function (_exports, _freestyleSnippet) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleSnippet.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-subsection", ["exports", "ember-freestyle/components/freestyle-subsection"], function (_exports, _freestyleSubsection) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleSubsection.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-typeface", ["exports", "ember-freestyle/components/freestyle-typeface"], function (_exports, _freestyleTypeface) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleTypeface.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-usage-controls", ["exports", "ember-freestyle/components/freestyle-usage-controls"], function (_exports, _freestyleUsageControls) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleUsageControls.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-usage", ["exports", "ember-freestyle/components/freestyle-usage"], function (_exports, _freestyleUsage) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleUsage.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-variant-list", ["exports", "ember-freestyle/components/freestyle-variant-list"], function (_exports, _freestyleVariantList) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleVariantList.default;
+    }
+  });
+});
+;define("dummy/components/freestyle-variant", ["exports", "ember-freestyle/components/freestyle-variant"], function (_exports, _freestyleVariant) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleVariant.default;
+    }
+  });
+});
+;define("dummy/components/link-to-external", ["exports", "ember-engines/components/link-to-external-component"], function (_exports, _linkToExternalComponent) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _linkToExternalComponent.default;
+    }
+  });
+});
+;define("dummy/components/loading-indicator", ["exports", "cortana-engine/components/loading-indicator"], function (_exports, _loadingIndicator) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _loadingIndicator.default;
+    }
+  });
+});
+;define("dummy/components/markdown-to-html", ["exports", "ember-cli-showdown/components/markdown-to-html"], function (_exports, _markdownToHtml) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _markdownToHtml.default;
+    }
+  });
+});
+;define("dummy/components/suite-control-hub-status", ["exports", "cortana-engine/components/suite-control-hub-status"], function (_exports, _suiteControlHubStatus) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _suiteControlHubStatus.default;
+    }
+  });
+});
+;define("dummy/components/tv-channel", ["exports", "cortana-engine/components/tv-channel"], function (_exports, _tvChannel) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _tvChannel.default;
+    }
+  });
+});
+;define("dummy/components/tv-remote", ["exports", "cortana-engine/components/tv-remote"], function (_exports, _tvRemote) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _tvRemote.default;
+    }
+  });
+});
+;define("dummy/components/ui-control-group-renderer", ["exports", "cortana-engine/components/ui-control-group-renderer"], function (_exports, _uiControlGroupRenderer) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _uiControlGroupRenderer.default;
+    }
+  });
+});
+;define("dummy/components/ui-control-renderer", ["exports", "cortana-engine/components/ui-control-renderer"], function (_exports, _uiControlRenderer) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _uiControlRenderer.default;
+    }
+  });
+});
+;define("dummy/components/ui-control", ["exports", "cortana-engine/components/ui-control"], function (_exports, _uiControl) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _uiControl.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/blinds", ["exports", "cortana-engine/components/ui-control/blinds"], function (_exports, _blinds) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _blinds.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/current-temperature", ["exports", "cortana-engine/components/ui-control/current-temperature"], function (_exports, _currentTemperature) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _currentTemperature.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/dnd", ["exports", "cortana-engine/components/ui-control/dnd"], function (_exports, _dnd) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _dnd.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/fan", ["exports", "cortana-engine/components/ui-control/fan"], function (_exports, _fan) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _fan.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/light", ["exports", "cortana-engine/components/ui-control/light"], function (_exports, _light) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _light.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/list-range", ["exports", "cortana-engine/components/ui-control/list-range"], function (_exports, _listRange) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _listRange.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/mur", ["exports", "cortana-engine/components/ui-control/mur"], function (_exports, _mur) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _mur.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/scene", ["exports", "cortana-engine/components/ui-control/scene"], function (_exports, _scene) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _scene.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/stateful-light", ["exports", "cortana-engine/components/ui-control/stateful-light"], function (_exports, _statefulLight) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _statefulLight.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/stateless", ["exports", "cortana-engine/components/ui-control/stateless"], function (_exports, _stateless) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _stateless.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/temperature-range", ["exports", "cortana-engine/components/ui-control/temperature-range"], function (_exports, _temperatureRange) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _temperatureRange.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/temperature", ["exports", "cortana-engine/components/ui-control/temperature"], function (_exports, _temperature) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _temperature.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/toggle", ["exports", "cortana-engine/components/ui-control/toggle"], function (_exports, _toggle) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _toggle.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/tv", ["exports", "cortana-engine/components/ui-control/tv"], function (_exports, _tv) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _tv.default;
+    }
+  });
+});
+;define("dummy/components/ui-control/up-down", ["exports", "cortana-engine/components/ui-control/up-down"], function (_exports, _upDown) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _upDown.default;
+    }
+  });
+});
+;define("dummy/components/ui-section-renderer/chromecast", ["exports", "cortana-engine/components/ui-section-renderer/chromecast"], function (_exports, _chromecast) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _chromecast.default;
+    }
+  });
+});
+;define("dummy/components/ui-section-renderer/control-group", ["exports", "cortana-engine/components/ui-section-renderer/control-group"], function (_exports, _controlGroup) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _controlGroup.default;
+    }
+  });
+});
+;define("dummy/components/ui-section-renderer/tv-control", ["exports", "cortana-engine/components/ui-section-renderer/tv-control"], function (_exports, _tvControl) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _tvControl.default;
+    }
+  });
+});
+;define("dummy/components/ui-select", ["exports", "cortana-engine/components/ui-select"], function (_exports, _uiSelect) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _uiSelect.default;
+    }
+  });
+});
+;define("dummy/config/asset-manifest", ["exports", "require", "dummy/config/environment"], function (_exports, _require, _environment) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var modulePrefix = _environment.default.modulePrefix;
+  var metaName = "".concat(modulePrefix, "/config/asset-manifest");
+  var nodeName = "".concat(modulePrefix, "/config/node-asset-manifest");
+  var config = {};
+
+  try {
+    // If we have a Node version of the asset manifest, use that for FastBoot and
+    // similar environments.
+    if (_require.default.has(nodeName)) {
+      config = (0, _require.default)(nodeName).default; // eslint-disable-line
+    } else {
+      var rawConfig = document.querySelector('meta[name="' + metaName + '"]').getAttribute('content');
+      config = JSON.parse(unescape(rawConfig));
+    }
+  } catch (err) {
+    throw new Error('Failed to load asset manifest. For browser environments, verify the meta tag with name "' + metaName + '" is present. For non-browser environments, verify that you included the node-asset-manifest module.');
+  }
+
+  var _default = config;
+  _exports.default = _default;
+});
+;define("dummy/controllers/application-error", ["exports", "@babel/runtime/helpers/esm/classCallCheck", "@babel/runtime/helpers/esm/createClass", "@babel/runtime/helpers/esm/possibleConstructorReturn", "@babel/runtime/helpers/esm/getPrototypeOf", "@babel/runtime/helpers/esm/inherits", "@babel/runtime/helpers/esm/applyDecoratedDescriptor", "@ember-decorators/object", "ember-window-mock"], function (_exports, _classCallCheck2, _createClass2, _possibleConstructorReturn2, _getPrototypeOf2, _inherits2, _applyDecoratedDescriptor2, _object, _emberWindowMock) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  var _class;
+
+  var ApplicationErrorController = (_class =
+  /*#__PURE__*/
+  function (_EmberController) {
+    (0, _inherits2.default)(ApplicationErrorController, _EmberController);
+
+    function ApplicationErrorController() {
+      (0, _classCallCheck2.default)(this, ApplicationErrorController);
+      return (0, _possibleConstructorReturn2.default)(this, (0, _getPrototypeOf2.default)(ApplicationErrorController).apply(this, arguments));
+    }
+
+    (0, _createClass2.default)(ApplicationErrorController, [{
+      key: "reconnectManually",
+      value: function reconnectManually() {
+        _emberWindowMock.default.location.reload();
+      }
+    }]);
+    return ApplicationErrorController;
+  }(Ember.Controller), ((0, _applyDecoratedDescriptor2.default)(_class.prototype, "reconnectManually", [_object.action], Object.getOwnPropertyDescriptor(_class.prototype, "reconnectManually"), _class.prototype)), _class);
+  _exports.default = ApplicationErrorController;
+});
+;define("dummy/controllers/authenticated/page", ["exports", "cortana-engine/controllers/authenticated/page"], function (_exports, _page) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _page.default;
+    }
+  });
+});
+;define("dummy/controllers/freestyle", ["exports", "@babel/runtime/helpers/esm/slicedToArray", "@babel/runtime/helpers/esm/asyncToGenerator", "ember-freestyle/controllers/freestyle", "ember-data-factory-guy"], function (_exports, _slicedToArray2, _asyncToGenerator2, _freestyle, _emberDataFactoryGuy) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  var _default = _freestyle.default.extend({
+    emberFreestyle: Ember.inject.service(),
+    init: function () {
+      var _init = (0, _asyncToGenerator2.default)(
+      /*#__PURE__*/
+      regeneratorRuntime.mark(function _callee() {
+        var req,
+            json,
+            _args = arguments;
+        return regeneratorRuntime.wrap(function _callee$(_context) {
+          while (1) {
+            switch (_context.prev = _context.next) {
+              case 0:
+                this._super.apply(this, _args); // get all svg assets by using the endpoint used by ember-svg-jar
+
+
+                _context.next = 3;
+                return fetch("/svg-jar-viewer.json");
+
+              case 3:
+                req = _context.sent;
+                _context.next = 6;
+                return req.json();
+
+              case 6:
+                json = _context.sent;
+                this.set("assets", json.assets);
+
+              case 8:
+              case "end":
+                return _context.stop();
+            }
+          }
+        }, _callee, this);
+      }));
+
+      function init() {
+        return _init.apply(this, arguments);
+      }
+
+      return init;
+    }(),
+    listRangeConfig: Ember.computed(function () {
+      return {
+        isEnabled: true,
+        value: "medium-fan",
+        options: [{
+          position: 2,
+          label: "High fan",
+          value: "high-fan"
+        }, {
+          position: 1,
+          label: "Medium fan",
+          value: "medium-fan"
+        }, {
+          position: 0,
+          label: "Low fan",
+          value: "low-fan"
+        }]
+      };
+    }),
+    temperatureRangeConfig: Ember.computed(function () {
+      return {
+        isEnabled: true,
+        value: 24,
+        min: -10,
+        max: 35,
+        step: 1
+      };
+    }),
+    tvControlChannels: Ember.computed(function () {
+      (0, _emberDataFactoryGuy.make)("genre-tv");
+      (0, _emberDataFactoryGuy.make)("genre-news");
+      (0, _emberDataFactoryGuy.make)("genre-sport");
+      (0, _emberDataFactoryGuy.make)("locale-de");
+      (0, _emberDataFactoryGuy.make)("locale-en");
+      return [(0, _emberDataFactoryGuy.make)("ard"), (0, _emberDataFactoryGuy.make)("arte"), (0, _emberDataFactoryGuy.make)("eurosports"), (0, _emberDataFactoryGuy.make)("zdf")];
+    }),
+    dynamicProperties: Ember.computed("assets.[]", function () {
+      // get a list of all available assets
+      var _this$assets = this.assets,
+          assets = _this$assets === void 0 ? [] : _this$assets;
+      var svgNames = assets.map(function (_ref) {
+        var fileName = _ref.fileName;
+        return fileName.replace(".svg", "");
+      });
+
+      var _svgNames = (0, _slicedToArray2.default)(svgNames, 1),
+          firstSvg = _svgNames[0];
+
+      return {
+        controlType: {
+          inputType: "select",
+          value: "toggle",
+          options: ["stateless", "toggle", "temperature-range", "list-range", "up-down"]
+        },
+        icon: {
+          inputType: "select",
+          value: firstSvg,
+          options: svgNames
+        },
+        value: {
+          inputType: "select",
+          value: true,
+          options: ["true", "false", "24C"]
+        },
+        label: {
+          inputType: "text",
+          value: "All blinds"
+        },
+        isEnabled: {
+          inputType: "checkbox",
+          value: false
+        },
+        isPrimary: {
+          inputType: "checkbox",
+          value: true
+        },
+        disabledMsg: {
+          inputType: "text",
+          value: "To turn ON the thermostat you must first close the window"
+        },
+        description: {
+          inputType: "text",
+          value: "As long as “Do Not Disturb” is ON your room will not be cleaned."
+        }
+      };
+    })
+  });
+
+  _exports.default = _default;
+});
+;define("dummy/ember-gestures/recognizers/pan", ["exports", "ember-gestures/recognizers/pan"], function (_exports, _pan) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _pan.default;
+  _exports.default = _default;
+});
+;define("dummy/ember-gestures/recognizers/pinch", ["exports", "ember-gestures/recognizers/pinch"], function (_exports, _pinch) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _pinch.default;
+  _exports.default = _default;
+});
+;define("dummy/ember-gestures/recognizers/press", ["exports", "ember-gestures/recognizers/press"], function (_exports, _press) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _press.default;
+  _exports.default = _default;
+});
+;define("dummy/ember-gestures/recognizers/rotate", ["exports", "ember-gestures/recognizers/rotate"], function (_exports, _rotate) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _rotate.default;
+  _exports.default = _default;
+});
+;define("dummy/ember-gestures/recognizers/swipe", ["exports", "ember-gestures/recognizers/swipe"], function (_exports, _swipe) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _swipe.default;
+  _exports.default = _default;
+});
+;define("dummy/ember-gestures/recognizers/tap", ["exports", "ember-gestures/recognizers/tap"], function (_exports, _tap) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _tap.default;
+    }
+  });
+});
+;define("dummy/ember-gestures/recognizers/vertical-pan", ["exports", "ember-gestures/recognizers/vertical-pan"], function (_exports, _verticalPan) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _verticalPan.default;
+    }
+  });
+});
+;define("dummy/ember-gestures/recognizers/vertical-swipe", ["exports", "ember-gestures/recognizers/vertical-swipe"], function (_exports, _verticalSwipe) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _verticalSwipe.default;
+    }
+  });
+});
+;define("dummy/event_dispatcher", ["exports", "ember-gestures/event_dispatcher", "dummy/config/environment"], function (_exports, _event_dispatcher, _environment) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var assign = Ember.assign || Ember.merge;
+  var gestures = assign({}, {
+    emberUseCapture: false,
+    removeTracking: false,
+    useFastPaths: false
+  });
+  gestures = assign(gestures, _environment.default.gestures);
+
+  var _default = _event_dispatcher.default.extend({
+    useCapture: gestures.emberUseCapture,
+    removeTracking: gestures.removeTracking,
+    useFastPaths: gestures.useFastPaths
+  });
+
+  _exports.default = _default;
+});
+;define("dummy/freestyle-snippets", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {};
+  _exports.default = _default;
+});
+;define("dummy/helpers/app-version", ["exports", "dummy/config/environment", "ember-cli-app-version/utils/regexp"], function (_exports, _environment, _regexp) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.appVersion = appVersion;
+  _exports.default = void 0;
+
+  function appVersion(_) {
+    var hash = arguments.length > 1 && arguments[1] !== undefined ? arguments[1] : {};
+    var version = _environment.default.APP.version; // e.g. 1.0.0-alpha.1+4jds75hf
+    // Allow use of 'hideSha' and 'hideVersion' For backwards compatibility
+
+    var versionOnly = hash.versionOnly || hash.hideSha;
+    var shaOnly = hash.shaOnly || hash.hideVersion;
+    var match = null;
+
+    if (versionOnly) {
+      if (hash.showExtended) {
+        match = version.match(_regexp.versionExtendedRegExp); // 1.0.0-alpha.1
+      } // Fallback to just version
+
+
+      if (!match) {
+        match = version.match(_regexp.versionRegExp); // 1.0.0
+      }
+    }
+
+    if (shaOnly) {
+      match = version.match(_regexp.shaRegExp); // 4jds75hf
+    }
+
+    return match ? match[0] : version;
+  }
+
+  var _default = Ember.Helper.helper(appVersion);
+
+  _exports.default = _default;
+});
+;define("dummy/helpers/cancel-all", ["exports", "ember-concurrency/helpers/cancel-all"], function (_exports, _cancelAll) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _cancelAll.default;
+    }
+  });
+});
+;define("dummy/helpers/eq", ["exports", "cortana-engine/helpers/eq"], function (_exports, _eq) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _eq.default;
+    }
+  });
+  Object.defineProperty(_exports, "eq", {
+    enumerable: true,
+    get: function get() {
+      return _eq.eq;
+    }
+  });
+});
+;define("dummy/helpers/format-date", ["exports", "ember-intl/helpers/format-date"], function (_exports, _formatDate) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _formatDate.default;
+    }
+  });
+});
+;define("dummy/helpers/format-message", ["exports", "ember-intl/helpers/format-message"], function (_exports, _formatMessage) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _formatMessage.default;
+    }
+  });
+});
+;define("dummy/helpers/format-number", ["exports", "ember-intl/helpers/format-number"], function (_exports, _formatNumber) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _formatNumber.default;
+    }
+  });
+});
+;define("dummy/helpers/format-relative", ["exports", "ember-intl/helpers/format-relative"], function (_exports, _formatRelative) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _formatRelative.default;
+    }
+  });
+});
+;define("dummy/helpers/format-time", ["exports", "ember-intl/helpers/format-time"], function (_exports, _formatTime) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _formatTime.default;
+    }
+  });
+});
+;define("dummy/helpers/perform", ["exports", "ember-concurrency/helpers/perform"], function (_exports, _perform) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _perform.default;
+    }
+  });
+});
+;define("dummy/helpers/pluralize", ["exports", "ember-inflector/lib/helpers/pluralize"], function (_exports, _pluralize) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _pluralize.default;
+  _exports.default = _default;
+});
+;define("dummy/helpers/singularize", ["exports", "ember-inflector/lib/helpers/singularize"], function (_exports, _singularize) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _singularize.default;
+  _exports.default = _default;
+});
+;define("dummy/helpers/sort-by", ["exports", "cortana-engine/helpers/sort-by"], function (_exports, _sortBy) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _sortBy.default;
+    }
+  });
+  Object.defineProperty(_exports, "sortBy", {
+    enumerable: true,
+    get: function get() {
+      return _sortBy.sortBy;
+    }
+  });
+});
+;define("dummy/helpers/svg-jar", ["exports", "ember-svg-jar/utils/make-helper", "ember-svg-jar/utils/make-svg"], function (_exports, _makeHelper, _makeSvg) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.svgJar = svgJar;
+  _exports.default = void 0;
+
+  function getInlineAsset(assetId) {
+    try {
+      /* eslint-disable global-require */
+      return require("ember-svg-jar/inlined/".concat(assetId)).default;
+    } catch (err) {
+      return null;
+    }
+  }
+
+  function svgJar(assetId, svgAttrs) {
+    return (0, _makeSvg.default)(assetId, svgAttrs, getInlineAsset);
+  }
+
+  var _default = (0, _makeHelper.default)(svgJar);
+
+  _exports.default = _default;
+});
+;define("dummy/helpers/t", ["exports", "ember-intl/helpers/t"], function (_exports, _t) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _t.default;
+    }
+  });
+});
+;define("dummy/helpers/task", ["exports", "ember-concurrency/helpers/task"], function (_exports, _task) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _task.default;
+    }
+  });
+});
+;define("dummy/helpers/variant-eq", ["exports", "ember-freestyle/helpers/equal"], function (_exports, _equal) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  var _default = Ember.Helper.helper(_equal.equalHelper);
+
+  _exports.default = _default;
+});
+;define("dummy/initializers/active-model-adapter", ["exports", "active-model-adapter", "active-model-adapter/active-model-serializer"], function (_exports, _activeModelAdapter, _activeModelSerializer) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    name: 'active-model-adapter',
+    initialize: function initialize() {
+      var application = arguments[1] || arguments[0];
+      application.register('adapter:-active-model', _activeModelAdapter.default);
+      application.register('serializer:-active-model', _activeModelSerializer.default);
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/initializers/app-version", ["exports", "ember-cli-app-version/initializer-factory", "dummy/config/environment"], function (_exports, _initializerFactory, _environment) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var name, version;
+
+  if (_environment.default.APP) {
+    name = _environment.default.APP.name;
+    version = _environment.default.APP.version;
+  }
+
+  var _default = {
+    name: 'App Version',
+    initialize: (0, _initializerFactory.default)(name, version)
+  };
+  _exports.default = _default;
+});
+;define("dummy/initializers/container-debug-adapter", ["exports", "ember-resolver/resolvers/classic/container-debug-adapter"], function (_exports, _containerDebugAdapter) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    name: 'container-debug-adapter',
+    initialize: function initialize() {
+      var app = arguments[1] || arguments[0];
+      app.register('container-debug-adapter:main', _containerDebugAdapter.default);
+      app.inject('container-debug-adapter:main', 'namespace', 'application:main');
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/initializers/ember-concurrency", ["exports", "ember-concurrency/initializers/ember-concurrency"], function (_exports, _emberConcurrency) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _emberConcurrency.default;
+    }
+  });
+});
+;define("dummy/initializers/ember-data", ["exports", "ember-data/setup-container", "ember-data"], function (_exports, _setupContainer, _emberData) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  /*
+  
+    This code initializes Ember-Data onto an Ember application.
+  
+    If an Ember.js developer defines a subclass of DS.Store on their application,
+    as `App.StoreService` (or via a module system that resolves to `service:store`)
+    this code will automatically instantiate it and make it available on the
+    router.
+  
+    Additionally, after an application's controllers have been injected, they will
+    each have the store made available to them.
+  
+    For example, imagine an Ember.js application with the following classes:
+  
+    ```app/services/store.js
+    import DS from 'ember-data';
+  
+    export default DS.Store.extend({
+      adapter: 'custom'
+    });
+    ```
+  
+    ```app/controllers/posts.js
+    import { Controller } from '@ember/controller';
+  
+    export default Controller.extend({
+      // ...
+    });
+  
+    When the application is initialized, `ApplicationStore` will automatically be
+    instantiated, and the instance of `PostsController` will have its `store`
+    property set to that instance.
+  
+    Note that this code will only be run if the `ember-application` package is
+    loaded. If Ember Data is being used in an environment other than a
+    typical application (e.g., node.js where only `ember-runtime` is available),
+    this code will be ignored.
+  */
+  var _default = {
+    name: 'ember-data',
+    initialize: _setupContainer.default
+  };
+  _exports.default = _default;
+});
+;define("dummy/initializers/ember-freestyle", ["exports", "dummy/config/environment"], function (_exports, _environment) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  /* global requirejs, require */
+  function initialize() {
+    var application = arguments[1] || arguments[0];
+    var prefix = _environment.default.modulePrefix;
+    var freestyleModuleRegExp = new RegExp("^".concat(prefix, "/(freestyle-snippets)"));
+    Object.keys(requirejs.entries).filter(function (key) {
+      return freestyleModuleRegExp.test(key);
+    }).forEach(function (moduleName) {
+      var module = require(moduleName, null, null, true);
+
+      var freestyleModule = module['default'];
+      var moduleKey = moduleName.split('/').reverse()[0];
+      var registryKey = "config:ember-freestyle-".concat(moduleKey);
+      application.register(registryKey, freestyleModule, {
+        instantiate: false
+      });
+      application.inject('service:ember-freestyle', moduleKey, registryKey);
+    });
+  }
+
+  var _default = {
+    name: 'ember-freestyle',
+    initialize: initialize
+  };
+  _exports.default = _default;
+});
+;define("dummy/initializers/ember-hammertime", ["exports", "ember-hammertime/components/component"], function (_exports, _component) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  // activate touch action css
+  var _default = {
+    name: 'ember-hammertime',
+    initialize: function initialize() {}
+  };
+  _exports.default = _default;
+});
+;define("dummy/initializers/ember-simple-auth", ["exports", "dummy/config/environment", "ember-simple-auth/configuration", "ember-simple-auth/initializers/setup-session", "ember-simple-auth/initializers/setup-session-service", "ember-simple-auth/initializers/setup-session-restoration"], function (_exports, _environment, _configuration, _setupSession, _setupSessionService, _setupSessionRestoration) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    name: 'ember-simple-auth',
+    initialize: function initialize(registry) {
+      var config = _environment.default['ember-simple-auth'] || {};
+      config.rootURL = _environment.default.rootURL || _environment.default.baseURL;
+
+      _configuration.default.load(config);
+
+      (0, _setupSession.default)(registry);
+      (0, _setupSessionService.default)(registry);
+      (0, _setupSessionRestoration.default)(registry);
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/initializers/engines", ["exports", "ember-engines/initializers/engines"], function (_exports, _engines) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _engines.default;
+    }
+  });
+  Object.defineProperty(_exports, "initialize", {
+    enumerable: true,
+    get: function get() {
+      return _engines.initialize;
+    }
+  });
+});
+;define("dummy/initializers/export-application-global", ["exports", "dummy/config/environment"], function (_exports, _environment) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.initialize = initialize;
+  _exports.default = void 0;
+
+  function initialize() {
+    var application = arguments[1] || arguments[0];
+
+    if (_environment.default.exportApplicationGlobal !== false) {
+      var theGlobal;
+
+      if (typeof window !== 'undefined') {
+        theGlobal = window;
+      } else if (typeof global !== 'undefined') {
+        theGlobal = global;
+      } else if (typeof self !== 'undefined') {
+        theGlobal = self;
+      } else {
+        // no reasonable global, just bail
+        return;
+      }
+
+      var value = _environment.default.exportApplicationGlobal;
+      var globalName;
+
+      if (typeof value === 'string') {
+        globalName = value;
+      } else {
+        globalName = Ember.String.classify(_environment.default.modulePrefix);
+      }
+
+      if (!theGlobal[globalName]) {
+        theGlobal[globalName] = application;
+        application.reopen({
+          willDestroy: function willDestroy() {
+            this._super.apply(this, arguments);
+
+            delete theGlobal[globalName];
+          }
+        });
+      }
+    }
+  }
+
+  var _default = {
+    name: 'export-application-global',
+    initialize: initialize
+  };
+  _exports.default = _default;
+});
+;define("dummy/initializers/ripple-effect", ["exports", "cortana-engine/initializers/ripple-effect"], function (_exports, _rippleEffect) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _rippleEffect.default;
+    }
+  });
+  Object.defineProperty(_exports, "initialize", {
+    enumerable: true,
+    get: function get() {
+      return _rippleEffect.initialize;
+    }
+  });
+});
+;define("dummy/instance-initializers/ember-data", ["exports", "ember-data/initialize-store-service"], function (_exports, _initializeStoreService) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    name: 'ember-data',
+    initialize: _initializeStoreService.default
+  };
+  _exports.default = _default;
+});
+;define("dummy/instance-initializers/ember-gestures", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    name: 'ember-gestures',
+    initialize: function initialize(instance) {
+      if (typeof instance.lookup === "function") {
+        instance.lookup('service:-gestures');
+      } else {
+        // This can be removed when we no-longer support ember 1.12 and 1.13
+        Ember.getOwner(instance).lookup('service:-gestures');
+      }
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/instance-initializers/ember-intl", ["exports", "ember-intl/initializer"], function (_exports, _initializer) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "instanceInitializer", {
+    enumerable: true,
+    get: function get() {
+      return _initializer.instanceInitializer;
+    }
+  });
+  _exports.default = void 0;
+
+  /**
+   * Copyright 2015, Yahoo! Inc.
+   * Copyrights licensed under the New BSD License. See the accompanying LICENSE file for terms.
+   */
+  var _default = _initializer.default;
+  _exports.default = _default;
+});
+;define("dummy/instance-initializers/ember-simple-auth", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  // This is only needed for backwards compatibility and will be removed in the
+  // next major release of ember-simple-auth. Unfortunately, there is no way to
+  // deprecate this without hooking into Ember's internals…
+  var _default = {
+    name: 'ember-simple-auth',
+    initialize: function initialize() {}
+  };
+  _exports.default = _default;
+});
+;define("dummy/instance-initializers/load-asset-manifest", ["exports", "dummy/config/asset-manifest"], function (_exports, _assetManifest) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.initialize = initialize;
+  _exports.default = void 0;
+
+  /**
+   * Initializes the AssetLoader service with a generated asset-manifest.
+   */
+  function initialize(instance) {
+    var service = instance.lookup('service:asset-loader');
+    service.pushManifest(_assetManifest.default);
+  }
+
+  var _default = {
+    name: 'load-asset-manifest',
+    initialize: initialize
+  };
+  _exports.default = _default;
+});
+;define("dummy/instance-initializers/raven-setup", ["exports", "ember-cli-sentry", "dummy/config/environment"], function (_exports, _emberCliSentry, _environment) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    name: 'sentry-setup',
+    initialize: function initialize(application) {
+      (0, _emberCliSentry.initialize)(application.lookup ? application : application.container, _environment.default);
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/models/accessory", ["exports", "cortana-engine/models/accessory"], function (_exports, _accessory) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _accessory.default;
+    }
+  });
+});
+;define("dummy/models/charlotte/translation", ["exports", "cortana-engine/models/charlotte/translation"], function (_exports, _translation) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _translation.default;
+    }
+  });
+});
+;define("dummy/models/config-tv-channel", ["exports", "cortana-engine/models/config-tv-channel"], function (_exports, _configTvChannel) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _configTvChannel.default;
+    }
+  });
+});
+;define("dummy/models/configuration", ["exports", "cortana-engine/models/configuration"], function (_exports, _configuration) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _configuration.default;
+    }
+  });
+});
+;define("dummy/models/control-group", ["exports", "cortana-engine/models/control-group"], function (_exports, _controlGroup) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _controlGroup.default;
+    }
+  });
+});
+;define("dummy/models/control", ["exports", "cortana-engine/models/control"], function (_exports, _control) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _control.default;
+    }
+  });
+});
+;define("dummy/models/device", ["exports", "cortana-engine/models/device"], function (_exports, _device) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _device.default;
+    }
+  });
+});
+;define("dummy/models/genre", ["exports", "cortana-engine/models/genre"], function (_exports, _genre) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _genre.default;
+    }
+  });
+});
+;define("dummy/models/hotel-locale", ["exports", "cortana-engine/models/hotel-locale"], function (_exports, _hotelLocale) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _hotelLocale.default;
+    }
+  });
+});
+;define("dummy/models/hotel", ["exports", "cortana-engine/models/hotel"], function (_exports, _hotel) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _hotel.default;
+    }
+  });
+});
+;define("dummy/models/ir-code-set", ["exports", "cortana-engine/models/ir-code-set"], function (_exports, _irCodeSet) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _irCodeSet.default;
+    }
+  });
+});
+;define("dummy/models/ir-device", ["exports", "cortana-engine/models/ir-device"], function (_exports, _irDevice) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _irDevice.default;
+    }
+  });
+});
+;define("dummy/models/locale", ["exports", "cortana-engine/models/locale"], function (_exports, _locale) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _locale.default;
+    }
+  });
+});
+;define("dummy/models/page", ["exports", "cortana-engine/models/page"], function (_exports, _page) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _page.default;
+    }
+  });
+});
+;define("dummy/models/room-state", ["exports", "cortana-engine/models/room-state"], function (_exports, _roomState) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _roomState.default;
+    }
+  });
+});
+;define("dummy/models/room", ["exports", "cortana-engine/models/room"], function (_exports, _room) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _room.default;
+    }
+  });
+});
+;define("dummy/models/section", ["exports", "cortana-engine/models/section"], function (_exports, _section) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _section.default;
+    }
+  });
+});
+;define("dummy/models/tv-channel", ["exports", "cortana-engine/models/tv-channel"], function (_exports, _tvChannel) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _tvChannel.default;
+    }
+  });
+});
+;define("dummy/resolver", ["exports", "ember-resolver"], function (_exports, _emberResolver) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _emberResolver.default;
+  _exports.default = _default;
+});
+;define("dummy/router", ["exports", "dummy/config/environment"], function (_exports, _environment) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var Router = Ember.Router.extend({
+    location: _environment.default.locationType,
+    rootURL: _environment.default.rootURL
+  });
+  Router.map(function () {
+    this.route("freestyle");
+    this.mount("cortana-engine", {
+      path: "/cortana"
+    });
+  });
+  var _default = Router;
+  _exports.default = _default;
+});
+;define("dummy/routes/application", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var Route = Ember.Route; // Ensure the application route exists for ember-simple-auth's `setup-session-restoration` initializer
+
+  var _default = Route.extend();
+
+  _exports.default = _default;
+});
+;define("dummy/routes/index", ["exports", "@babel/runtime/helpers/esm/classCallCheck", "@babel/runtime/helpers/esm/createClass", "@babel/runtime/helpers/esm/possibleConstructorReturn", "@babel/runtime/helpers/esm/getPrototypeOf", "@babel/runtime/helpers/esm/inherits"], function (_exports, _classCallCheck2, _createClass2, _possibleConstructorReturn2, _getPrototypeOf2, _inherits2) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  var IndexRoute =
+  /*#__PURE__*/
+  function (_EmberRoute) {
+    (0, _inherits2.default)(IndexRoute, _EmberRoute);
+
+    function IndexRoute() {
+      (0, _classCallCheck2.default)(this, IndexRoute);
+      return (0, _possibleConstructorReturn2.default)(this, (0, _getPrototypeOf2.default)(IndexRoute).apply(this, arguments));
+    }
+
+    (0, _createClass2.default)(IndexRoute, [{
+      key: "redirect",
+      value: function redirect() {
+        this.transitionTo("cortana-engine");
+      }
+    }]);
+    return IndexRoute;
+  }(Ember.Route);
+
+  _exports.default = IndexRoute;
+});
+;define("dummy/serializers/application", ["exports", "cortana-engine/serializers/application"], function (_exports, _application) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _application.default;
+    }
+  });
+});
+;define("dummy/serializers/charlotte/translation", ["exports", "cortana-engine/serializers/charlotte/translation"], function (_exports, _translation) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _translation.default;
+    }
+  });
+});
+;define("dummy/serializers/control", ["exports", "cortana-engine/serializers/control"], function (_exports, _control) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _control.default;
+    }
+  });
+});
+;define("dummy/serializers/room", ["exports", "cortana-engine/serializers/room"], function (_exports, _room) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _room.default;
+    }
+  });
+});
+;define("dummy/services/-gestures", ["exports", "dummy/config/environment", "ember-gestures/services/-gestures"], function (_exports, _environment, _gestures) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var assign = Ember.assign || Ember.merge;
+  var gestures = assign({}, {
+    useCapture: false
+  });
+  gestures = assign(gestures, _environment.default.gestures);
+
+  var _default = _gestures.default.extend({
+    useCapture: gestures.useCapture
+  });
+
+  _exports.default = _default;
+});
+;define("dummy/services/ajax", ["exports", "ember-ajax/services/ajax"], function (_exports, _ajax) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _ajax.default;
+    }
+  });
+});
+;define("dummy/services/asset-loader", ["exports", "ember-asset-loader/services/asset-loader"], function (_exports, _assetLoader) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _assetLoader.default;
+    }
+  });
+});
+;define("dummy/services/blaster", ["exports", "cortana-engine/services/blaster"], function (_exports, _blaster) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _blaster.default;
+    }
+  });
+});
+;define("dummy/services/cookies", ["exports", "ember-cookies/services/cookies"], function (_exports, _cookies) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _cookies.default;
+  _exports.default = _default;
+});
+;define("dummy/services/ember-freestyle", ["exports", "ember-freestyle/services/ember-freestyle"], function (_exports, _emberFreestyle) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _emberFreestyle.default;
+    }
+  });
+});
+;define("dummy/services/error-handler", ["exports", "cortana-engine/services/error-handler"], function (_exports, _errorHandler) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _errorHandler.default;
+    }
+  });
+});
+;define("dummy/services/intl", ["exports", "ember-intl/services/intl"], function (_exports, _intl) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _intl.default;
+    }
+  });
+});
+;define("dummy/services/native", ["exports", "cortana-engine/services/native"], function (_exports, _native) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _native.default;
+    }
+  });
+});
+;define("dummy/services/phoenix-socket", ["exports", "ember-phoenix/services/phoenix-socket"], function (_exports, _phoenixSocket) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _phoenixSocket.default;
+    }
+  });
+});
+;define("dummy/services/raven", ["exports", "ember-cli-sentry/services/raven"], function (_exports, _raven) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _raven.default;
+    }
+  });
+});
+;define("dummy/services/remote", ["exports", "cortana-engine/services/remote"], function (_exports, _remote) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _remote.default;
+    }
+  });
+});
+;define("dummy/services/room-state", ["exports", "cortana-engine/services/room-state"], function (_exports, _roomState) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _roomState.default;
+    }
+  });
+});
+;define("dummy/services/session", ["exports", "ember-simple-auth/services/session"], function (_exports, _session) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = _session.default;
+  _exports.default = _default;
+});
+;define("dummy/services/store", ["exports", "cortana-engine/services/store"], function (_exports, _store) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _store.default;
+    }
+  });
+});
+;define("dummy/services/suite-control-hub", ["exports", "cortana-engine/services/suite-control-hub"], function (_exports, _suiteControlHub) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _suiteControlHub.default;
+    }
+  });
+});
+;define("dummy/session-stores/application", ["exports", "ember-simple-auth/session-stores/adaptive"], function (_exports, _adaptive) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  var _default = _adaptive.default.extend();
+
+  _exports.default = _default;
+});
+;define("dummy/templates/application-error", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  var _default = Ember.HTMLBars.template({
+    "id": "G8PDx2dX",
+    "block": "{\"symbols\":[],\"statements\":[[7,\"div\"],[11,\"class\",\"display-error\"],[9],[0,\"\\n  \"],[7,\"div\"],[11,\"class\",\"display-error__icon\"],[9],[0,\"\\n    \"],[1,[27,\"svg-jar\",[\"error\"],[[\"class\"],[\"svg-fill-container\"]]],false],[0,\"\\n  \"],[10],[0,\"\\n\\n  \"],[7,\"button\"],[11,\"class\",\"display-error__manual-reconnect\"],[12,\"onclick\",[27,\"action\",[[22,0,[]],\"reconnectManually\"],null]],[11,\"style\",\"touch-action: manipulation; -ms-touch-action: manipulation; cursor: pointer;\"],[9],[0,\"\\n    \"],[1,[27,\"svg-jar\",[\"refresh\"],[[\"class\"],[\"svg-fill-container\"]]],false],[0,\"\\n  \"],[10],[0,\"\\n\"],[10],[0,\"\\n\"]],\"hasEval\":false}",
+    "meta": {
+      "moduleName": "dummy/templates/application-error.hbs"
+    }
+  });
+
+  _exports.default = _default;
+});
+;define("dummy/templates/components/freestyle-collection", ["exports", "ember-freestyle/templates/components/freestyle-collection"], function (_exports, _freestyleCollection) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleCollection.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-guide", ["exports", "ember-freestyle/templates/components/freestyle-guide"], function (_exports, _freestyleGuide) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleGuide.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-menu", ["exports", "ember-freestyle/templates/components/freestyle-menu"], function (_exports, _freestyleMenu) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleMenu.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-notes", ["exports", "ember-freestyle/templates/components/freestyle-notes"], function (_exports, _freestyleNotes) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleNotes.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-palette-item", ["exports", "ember-freestyle/templates/components/freestyle-palette-item"], function (_exports, _freestylePaletteItem) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestylePaletteItem.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-palette", ["exports", "ember-freestyle/templates/components/freestyle-palette"], function (_exports, _freestylePalette) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestylePalette.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-section", ["exports", "ember-freestyle/templates/components/freestyle-section"], function (_exports, _freestyleSection) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleSection.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-snippet", ["exports", "ember-freestyle/templates/components/freestyle-snippet"], function (_exports, _freestyleSnippet) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleSnippet.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-subsection", ["exports", "ember-freestyle/templates/components/freestyle-subsection"], function (_exports, _freestyleSubsection) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleSubsection.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-usage-controls", ["exports", "ember-freestyle/templates/components/freestyle-usage-controls"], function (_exports, _freestyleUsageControls) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleUsageControls.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-usage", ["exports", "ember-freestyle/templates/components/freestyle-usage"], function (_exports, _freestyleUsage) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleUsage.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-variant-list", ["exports", "ember-freestyle/templates/components/freestyle-variant-list"], function (_exports, _freestyleVariantList) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleVariantList.default;
+    }
+  });
+});
+;define("dummy/templates/components/freestyle-variant", ["exports", "ember-freestyle/templates/components/freestyle-variant"], function (_exports, _freestyleVariant) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _freestyleVariant.default;
+    }
+  });
+});
+;define("dummy/templates/freestyle", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+
+  var _default = Ember.HTMLBars.template({
+    "id": "BGeBaGyH",
+    "block": "{\"symbols\":[\"section\",\"collection\",\"section\",\"collection\",\"collection\",\"collection\",\"dynamic\",\"option\"],\"statements\":[[4,\"freestyle-guide\",null,[[\"title\",\"subtitle\"],[\"Cortana Engine\",\"Living Style Guide\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-section\",null,[[\"name\"],[\"UI\"]],{\"statements\":[[0,\"\\n\"],[4,\"component\",[[22,3,[\"subsection\"]]],[[\"name\"],[\"Select\"]],{\"statements\":[[4,\"freestyle-usage\",[\"default\"],[[\"title\"],[\"Default\"]],{\"statements\":[[0,\"\\n\"],[4,\"ui-select\",null,[[\"label\",\"action\",\"options\"],[\"Select language\",[27,\"action\",[[22,0,[]],[27,\"mut\",[[23,[\"selectedOption\"]]],null]],null],[23,[\"assets\"]]]],{\"statements\":[[0,\"          \"],[1,[22,8,[\"fileName\"]],false],[0,\"\\n\"]],\"parameters\":[8]},null],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,3,[\"subsection\"]]],[[\"name\"],[\"Dynamic Controls\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-dynamic\",[\"dynamic-properties\"],[[\"dynamicProperties\",\"title\",\"componentName\"],[[23,[\"dynamicProperties\"]],\"Dynamic Properties\",\"ui-control\"]],{\"statements\":[[0,\"\\n        \"],[1,[27,\"ui-control-renderer\",null,[[\"config\",\"isPrimary\"],[[22,7,[]],[22,7,[\"isPrimary\"]]]]],false],[0,\"\\n\\n\"]],\"parameters\":[7]},null]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,3,[\"subsection\"]]],[[\"name\"],[\"Up Down\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-collection\",null,[[\"title\",\"defaultKey\",\"inline\"],[\"Variants of Controls\",\"all\",false]],{\"statements\":[[4,\"component\",[[22,6,[\"variant\"]]],[[\"key\"],[\"primary\"]],{\"statements\":[[4,\"freestyle-usage\",[\"primary\"],[[\"title\"],[\"Primary\"]],{\"statements\":[[0,\"            \"],[1,[27,\"ui-control/up-down\",null,[[\"label\",\"icon\",\"isPrimary\",\"isEnabled\"],[\"Bathroom\",\"bathroom-light\",true,true]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,6,[\"variant\"]]],[[\"key\"],[\"secondary\"]],{\"statements\":[[4,\"freestyle-usage\",[\"secondary\"],[[\"title\"],[\"Secondary\"]],{\"statements\":[[0,\"            \"],[1,[27,\"ui-control/up-down\",null,[[\"label\",\"icon\",\"isEnabled\"],[\"Bathroom\",\"bathroom-light\",true]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null]],\"parameters\":[6]},null],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,3,[\"subsection\"]]],[[\"name\"],[\"Temperature Range\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-usage\",[\"default\"],[[\"title\"],[\"Default\"]],{\"statements\":[[0,\"        \"],[1,[27,\"ui-control/temperature-range\",null,[[\"config\"],[[23,[\"temperatureRangeConfig\"]]]]],false],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,3,[\"subsection\"]]],[[\"name\"],[\"Stateless\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-collection\",null,[[\"title\",\"defaultKey\",\"inline\"],[\"Variants of Controls\",\"all\",false]],{\"statements\":[[0,\"\\n\"],[4,\"component\",[[22,5,[\"variant\"]]],[[\"key\"],[\"primary\"]],{\"statements\":[[4,\"freestyle-usage\",[\"primary\"],[[\"title\"],[\"Primary\"]],{\"statements\":[[0,\"            \"],[1,[27,\"ui-control/stateless\",null,[[\"isPrimary\",\"icon\",\"label\",\"isEnabled\"],[true,\"bathroom-light\",\"All lights\",true]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,5,[\"variant\"]]],[[\"key\"],[\"secondary\"]],{\"statements\":[[4,\"freestyle-usage\",[\"secondary\"],[[\"title\"],[\"Secondary\"]],{\"statements\":[[0,\"            \"],[1,[27,\"ui-control/stateless\",null,[[\"icon\",\"label\",\"isEnabled\"],[\"bathroom-light\",\"All lights\",true]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null],[0,\"\\n\"]],\"parameters\":[5]},null],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,3,[\"subsection\"]]],[[\"name\"],[\"Toggle\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-collection\",null,[[\"title\",\"defaultKey\",\"inline\"],[\"Variants of Controls\",\"all\",false]],{\"statements\":[[4,\"component\",[[22,4,[\"variant\"]]],[[\"key\"],[\"on\"]],{\"statements\":[[4,\"freestyle-usage\",[\"on\"],[[\"title\"],[\"On\"]],{\"statements\":[[0,\"            \"],[1,[27,\"ui-control/toggle\",null,[[\"label\",\"icon\",\"value\",\"isEnabled\"],[\"Bathroom\",\"bathroom-light\",true,true]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,4,[\"variant\"]]],[[\"key\"],[\"off\"]],{\"statements\":[[4,\"freestyle-usage\",[\"off\"],[[\"title\"],[\"Off\"]],{\"statements\":[[0,\"            \"],[1,[27,\"ui-control/toggle\",null,[[\"label\",\"icon\",\"value\",\"isEnabled\"],[\"Bathroom\",\"bathroom-light\",false,true]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,4,[\"variant\"]]],[[\"key\"],[\"disabled\"]],{\"statements\":[[4,\"freestyle-usage\",[\"disabled\"],[[\"title\"],[\"Disabled\"]],{\"statements\":[[0,\"            \"],[1,[27,\"ui-control/toggle\",null,[[\"label\",\"icon\",\"value\",\"isEnabled\",\"disabledMessage\"],[\"Bathroom\",\"bathroom-light\",false,false,\"To turn ON the thermostat you must first close the window\"]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null]],\"parameters\":[4]},null],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,3,[\"subsection\"]]],[[\"name\"],[\"List Range\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-usage\",[\"default\"],[[\"title\"],[\"Default\"]],{\"statements\":[[0,\"        \"],[1,[27,\"ui-control/list-range\",null,[[\"config\"],[[23,[\"listRangeConfig\"]]]]],false],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"]],\"parameters\":[3]},null],[0,\"\\n\"],[4,\"freestyle-section\",null,[[\"name\"],[\"TV\"]],{\"statements\":[[0,\"\\n\"],[4,\"component\",[[22,1,[\"subsection\"]]],[[\"name\"],[\"Controls\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-usage\",[\"controls\"],[[\"title\"],[\"Controls\"]],{\"statements\":[[0,\"\\n        \"],[1,[27,\"ui-control/tv\",null,[[\"channels\"],[[23,[\"tvControlChannels\"]]]]],false],[0,\"\\n\\n\"]],\"parameters\":[]},null],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,1,[\"subsection\"]]],[[\"name\"],[\"Remote\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-usage\",[\"remote\"],[[\"title\"],[\"Remote\"]],{\"statements\":[[0,\"\\n        \"],[1,[21,\"tv-remote\"],false],[0,\"\\n\\n\"]],\"parameters\":[]},null],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,1,[\"subsection\"]]],[[\"name\"],[\"Channel\"]],{\"statements\":[[0,\"\\n\"],[4,\"freestyle-collection\",null,[[\"title\",\"defaultKey\",\"inline\"],[\"Variants of Controls\",\"all\",false]],{\"statements\":[[4,\"component\",[[22,2,[\"variant\"]]],[[\"key\"],[\"with-logo\"]],{\"statements\":[[4,\"freestyle-usage\",[\"with-logo\"],[[\"title\"],[\"With channel logo\"]],{\"statements\":[[0,\"            \"],[1,[27,\"tv-channel\",null,[[\"config\"],[[27,\"hash\",null,[[\"name\",\"logoUrl\"],[\"RTL 2\",\"https://upload.wikimedia.org/wikipedia/commons/7/7e/RTL2_Logo.svg\"]]]]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null],[0,\"\\n\"],[4,\"component\",[[22,2,[\"variant\"]]],[[\"key\"],[\"without-logo\"]],{\"statements\":[[4,\"freestyle-usage\",[\"without-logo\"],[[\"title\"],[\"Without channel logo\"]],{\"statements\":[[0,\"            \"],[1,[27,\"tv-channel\",null,[[\"config\"],[[27,\"hash\",null,[[\"name\"],[\"rtl 2\"]]]]]],false],[0,\"\\n\"]],\"parameters\":[]},null]],\"parameters\":[]},null]],\"parameters\":[2]},null],[0,\"\\n\"]],\"parameters\":[]},null],[0,\"\\n\"]],\"parameters\":[1]},null],[0,\"\\n\"]],\"parameters\":[]},null]],\"hasEval\":false}",
+    "meta": {
+      "moduleName": "dummy/templates/freestyle.hbs"
+    }
+  });
+
+  _exports.default = _default;
+});
+;define("dummy/transforms/options", ["exports", "cortana-engine/transforms/options"], function (_exports, _options) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _options.default;
+    }
+  });
+});
+;define("dummy/translations/ar", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    "cortana-engine": {
+      "chromecast": {
+        "input-source": "HDMI 1",
+        "message": "Show videos and play music from your devices on the hotel TV:",
+        "password-key": "Password",
+        "password-value": "8Zhlg21o,PQ",
+        "qr-code": "QR Code",
+        "qr-code-link": "",
+        "steps": {
+          "step-1": "Connect your device to the hotel WiFi, if it isn't already",
+          "step-2": "Switch the TV input to {inputSource} using the SOURCE button",
+          "step-3": "Follow the instructions on the TV screen"
+        },
+        "wifi-name-key": "WiFi name",
+        "wifi-name-value": "Demo Network"
+      },
+      "control": {
+        "fan": {
+          "auto": "تلقائي",
+          "high": "مرتفعة",
+          "low": "منخفضة",
+          "medium": "متوسطة"
+        },
+        "temperature": {
+          "current-temperature": "{temperature}°"
+        },
+        "temperature-range": {
+          "current-temperature": "{temperature} درجة مئوية"
+        },
+        "toggle": {
+          "off": "إيقاف",
+          "on": "تشغيل"
+        }
+      },
+      "errors": {
+        "no-configuration-for-room": "هذا الجهاز مُسجَّل في الغرفة {roomCode}. لم يتم تكوين هذه الغرفة مع خاصية التحكم في التلفزيون أو الغرفة. يُرجى الاتصال بالمدير التابع له.",
+        "no-guest-present": "يُرجى إدخال بطاقة المفتاح في الفتحة لتنشيط نظام التحكُّم في الغرفة.",
+        "no-room-for-device": "هذا الجهاز {deviceUuid} غير مُسجَّل في غرفة. يُرجى الاتصال بالمدير.",
+        "thermostat-close-window": "لتشغيل جهاز تنظيم الحرارة، يجب إغلاق النافذة أولاً."
+      },
+      "no-connection": {
+        "message": "الإتصال بجهاز التحكم غير ممكن. الرجاء الإتصال بمكتب الاستقبال"
+      },
+      "re-connection": {
+        "manually": "إعادة المحاولة",
+        "message": "محاولة إعادة الربط"
+      },
+      "tv": {
+        "all-genres": "كل الأنواع",
+        "all-languages": "كل اللغات",
+        "no-channels-for-filters": "لا يوجد قنوات لـ <em class=\"empty-filtered-channels__filter-name\">{selectedGenreName}</em> و<em class=\"empty-filtered-channels__filter-name\">{selectedLocaleName}</em>.",
+        "show-all-channels-for-filter": "عرض كل قنوات {filterName}",
+        "source": "المصدر"
+      }
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/translations/da", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {};
+  _exports.default = _default;
+});
+;define("dummy/translations/de", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    "cortana-engine": {
+      "chromecast": {
+        "input-source": "HDMI 1",
+        "message": "Spielen Sie Videos und Musik von Ihren Geräten auf dem Hotelfernseher ab:",
+        "password-key": "Passwort",
+        "password-value": "8Zhlg21o,PQ",
+        "qr-code": "QR Code",
+        "qr-code-link": "",
+        "steps": {
+          "step-1": "Verbinden Sie Ihr Gerät mit dem Hotel-WLAN, falls noch nicht geschehen",
+          "step-2": "Benutzen Sie die SOURCE-Taste um den TV-Eingang auf {inputSource} zu wechseln",
+          "step-3": "Folgen Sie den Anweisungen auf dem TV-Bildschirm"
+        },
+        "wifi-name-key": "WLAN-Name",
+        "wifi-name-value": "Demo Network"
+      },
+      "control": {
+        "fan": {
+          "auto": "Auto",
+          "high": "Hoch",
+          "low": "Niedrig",
+          "medium": "Mittel"
+        },
+        "temperature": {
+          "current-temperature": "{temperature}°"
+        },
+        "temperature-range": {
+          "current-temperature": "{temperature} °C"
+        },
+        "toggle": {
+          "off": "aus",
+          "on": "ein"
+        }
+      },
+      "errors": {
+        "no-configuration-for-room": "Dieses Gerät ist auf Zimmer {roomCode} registriert. Dieses Zimmer ist nicht für TV oder Room Control konfiguriert. Bitte wenden Sie sich an Ihren Administrator.",
+        "no-guest-present": "Bitte stecken Sie Ihre Schlüsselkarte ein, um die Zimmersteuerung zu aktivieren.",
+        "no-room-for-device": "Dieses Gerät {deviceUuid} ist keinem Zimmer zugewiesen. Bitte wenden Sie sich an Ihren Administrator.",
+        "thermostat-close-window": "Um das Thermostat anzuschalten, müssen Sie zuerst das Fenster schließen."
+      },
+      "no-connection": {
+        "message": "Control Hub konnte nicht erreicht werden. Bitte wenden Sie sich an die Rezeption."
+      },
+      "re-connection": {
+        "manually": "Erneut versuchen",
+        "message": "Verbindung wiederherstellen"
+      },
+      "tv": {
+        "all-genres": "Alle Genres",
+        "all-languages": "Alle Sprachen",
+        "no-channels-for-filters": "Keine Kanäle für <em class=\"empty-filtered-channels__filter-name\">{selectedGenreName}</em> and <em class=\"empty-filtered-channels__filter-name\">{selectedLocaleName}</em>.",
+        "show-all-channels-for-filter": "Alle {filterName}-Kanäle anzeigen",
+        "source": "Quelle"
+      }
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/translations/en", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    "cortana-engine": {
+      "chromecast": {
+        "input-source": "HDMI 1",
+        "message": "Show videos and play music from your devices on the hotel TV:",
+        "password-key": "Password",
+        "password-value": "8Zhlg21o,PQ",
+        "qr-code": "QR Code",
+        "qr-code-link": "",
+        "steps": {
+          "step-1": "Connect your device to the hotel WiFi, if it isn't already",
+          "step-2": "Switch the TV input to {inputSource} using the SOURCE button",
+          "step-3": "Follow the instructions on the TV screen"
+        },
+        "wifi-name-key": "WiFi name",
+        "wifi-name-value": "Demo Network"
+      },
+      "control": {
+        "fan": {
+          "auto": "Auto",
+          "high": "High",
+          "low": "Low",
+          "medium": "Medium"
+        },
+        "temperature": {
+          "current-temperature": "{temperature}°"
+        },
+        "temperature-range": {
+          "current-temperature": "{temperature} °C"
+        },
+        "toggle": {
+          "off": "off",
+          "on": "on"
+        }
+      },
+      "errors": {
+        "no-configuration-for-room": "This device is registered to room {roomCode}. This room is not configured for TV or Room Control. Please contact your administrator.",
+        "no-guest-present": "Please insert your key card in the slot to activate the room control system.",
+        "no-room-for-device": "This device {deviceUuid} is not registered to a room. Please contact your administrator.",
+        "thermostat-close-window": "To turn ON the thermostat, you must first close the window."
+      },
+      "no-connection": {
+        "message": "Control Hub could not be reached. Please contact the reception."
+      },
+      "re-connection": {
+        "manually": "Retry",
+        "message": "Re-establishing connection"
+      },
+      "tv": {
+        "all-genres": "All genres",
+        "all-languages": "All languages",
+        "live": "Live",
+        "no-channels-for-filters": "No channels for <em class=\"empty-filtered-channels__filter-name\">{selectedGenreName}</em> and <em class=\"empty-filtered-channels__filter-name\">{selectedLocaleName}</em>.",
+        "playing-now": "Playing now",
+        "show-all-channels-for-filter": "Show all {filterName} channels",
+        "source": "source"
+      }
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/translations/it", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    "cortana-engine": {
+      "chromecast": {
+        "input-source": "HDMI 1",
+        "message": "Show videos and play music from your devices on the hotel TV:",
+        "password-key": "Password",
+        "password-value": "8Zhlg21o,PQ",
+        "qr-code": "QR Code",
+        "qr-code-link": "",
+        "steps": {
+          "step-1": "Connect your device to the hotel WiFi, if it isn't already",
+          "step-2": "Switch the TV input to {inputSource} using the SOURCE button",
+          "step-3": "Follow the instructions on the TV screen"
+        },
+        "wifi-name-key": "WiFi name",
+        "wifi-name-value": "Demo Network"
+      },
+      "control": {
+        "fan": {
+          "auto": "Auto",
+          "high": "Alto",
+          "low": "Basso",
+          "medium": "Medio"
+        },
+        "temperature": {
+          "current-temperature": "{temperature}°"
+        },
+        "temperature-range": {
+          "current-temperature": "{temperature} °C"
+        },
+        "toggle": {
+          "off": "spento",
+          "on": "acceso"
+        }
+      },
+      "errors": {
+        "no-configuration-for-room": "Questo dispositivo è registrato alla camera {roomCode}. Questa camera non è configurata per la TV o il Controllo Camera. Per favore, contattate il vostro amministratore.",
+        "no-guest-present": "Si prega di inserire la scheda chiave nella fessura apposita per attivare il sistema di controllo della stanza.",
+        "no-room-for-device": "Questo dispositivo {deviceUuid} non è registrato a una camera. Contatta il tuo amministratore.",
+        "thermostat-close-window": "Per accendere il termostato è prima necessario chiudere la finestra."
+      },
+      "no-connection": {
+        "message": "Impossibile raggiungere il Centro Controllo. Ti invitiamo a contattare la reception."
+      },
+      "re-connection": {
+        "manually": "Riprova",
+        "message": "Stabilimento nuova connessione in corso"
+      },
+      "tv": {
+        "all-genres": "Tutti i generi",
+        "all-languages": "Tutte le lingue",
+        "live": "Dal vivo",
+        "no-channels-for-filters": "Nessun canale per <em class=\"empty-filtered-channels__filter-name\">{selectedGenreName}</em> e <em class=\"empty-filtered-channels__filter-name\">{selectedLocaleName}</em>.",
+        "playing-now": "In riproduzione",
+        "show-all-channels-for-filter": "Mostra tutti i {filterName} canali",
+        "source": "fonte"
+      }
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/translations/nl", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = {
+    "cortana-engine": {
+      "chromecast": {
+        "input-source": "HDMI 1",
+        "message": "Show videos and play music from your devices on the hotel TV:",
+        "password-key": "Password",
+        "password-value": "8Zhlg21o,PQ",
+        "qr-code": "QR Code",
+        "qr-code-link": "",
+        "steps": {
+          "step-1": "Connect your device to the hotel WiFi, if it isn't already",
+          "step-2": "Switch the TV input to {inputSource} using the SOURCE button",
+          "step-3": "Follow the instructions on the TV screen"
+        },
+        "wifi-name-key": "WiFi name",
+        "wifi-name-value": "Demo Network"
+      },
+      "control": {
+        "fan": {
+          "auto": "Auto",
+          "high": "Hoog",
+          "low": "Laag",
+          "medium": "Medium"
+        },
+        "temperature": {
+          "current-temperature": "{temperature}°"
+        },
+        "temperature-range": {
+          "current-temperature": "{temperature} °C"
+        },
+        "toggle": {
+          "off": "uit",
+          "on": "aan"
+        }
+      },
+      "errors": {
+        "no-configuration-for-room": "Dit apparaat is gekoppeld aan kamer {roomCode}. Deze kamer is niet geconfigureerd voor tv of kamerbediening. Neem contact op met uw beheerder.",
+        "no-guest-present": "Steek je sleutelkaart in de sleuf om de ruimteregeling te activeren.",
+        "no-room-for-device": "Dit apparaat {deviceUuid} is niet gekoppeld aan een kamer. Neem contact op met je beheerder.",
+        "thermostat-close-window": "Om de thermostaat aan te zetten, moet u eerst het raam dichtdoen."
+      },
+      "no-connection": {
+        "message": "Control Hub kon niet bereikt worden. Neem contact op met de receptie."
+      },
+      "re-connection": {
+        "manually": "Opnieuw proberen",
+        "message": "Opnieuw verbinden"
+      },
+      "tv": {
+        "all-genres": "Alle genres",
+        "all-languages": "Alle talen",
+        "live": "Live",
+        "no-channels-for-filters": "Geen kanalen voor <em>{selectedGenreName}</em> en <em>{selectedLocaleName}</em>.",
+        "playing-now": "Wordt nu afgespeeld",
+        "show-all-channels-for-filter": "Toon alle {filterName} kanalen",
+        "source": "bron"
+      }
+    }
+  };
+  _exports.default = _default;
+});
+;define("dummy/utils/intl/missing-message", ["exports", "ember-intl/utils/missing-message"], function (_exports, _missingMessage) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _missingMessage.default;
+    }
+  });
+});
+;define("dummy/utils/mock-data", ["exports", "ember-data-factory-guy", "dummy/utils/tv-channels"], function (_exports, _emberDataFactoryGuy, _tvChannels) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.createTvPage = createTvPage;
+  _exports.createRoomControlPage = createRoomControlPage;
+  _exports.makeTVChannels = makeTVChannels;
+
+  function createTvPage() {
+    return (0, _emberDataFactoryGuy.makeList)("page", 1, {
+      id: "tv",
+      icon: "tv",
+      sectionLayout: "tv",
+      sections: [(0, _emberDataFactoryGuy.make)("section", {
+        icon: "tv",
+        translationKey: "TV Channels",
+        tvControlType: "IR",
+        sectionType: "tv_control"
+      })]
+    });
+  }
+
+  function createRoomControlPage() {
+    var thermostatAccessory = (0, _emberDataFactoryGuy.make)("accessory", {
+      value: {
+        temp_set: 24,
+        temp_cur: 20,
+        status: "off",
+        fan_mode: "medium",
+        temperatures: [22, 23, 24, 25, 26]
+      }
+    });
+    var climateSection = (0, _emberDataFactoryGuy.make)("section", {
+      id: "section-climate",
+      position: 2,
+      icon: "thermostat",
+      translationKey: "Climate",
+      sectionType: "control_group",
+      controlGroups: [(0, _emberDataFactoryGuy.make)("control-group", {
+        controls: [(0, _emberDataFactoryGuy.make)("current-temperature", {
+          isEnabled: true,
+          disabledMsg: "To turn ON the thermostat you must first close the window",
+          accessory: thermostatAccessory,
+          disableOnWindowOpen: true,
+          value: false,
+          label: "Air Conditioning",
+          icon: "thermostat-with-temperature"
+        }), (0, _emberDataFactoryGuy.make)("temperature", {
+          accessory: thermostatAccessory
+        }), (0, _emberDataFactoryGuy.make)("fan", {
+          accessory: thermostatAccessory,
+          options: [{
+            label: "Low Fan",
+            value: "low"
+          }, {
+            label: "Medium Fan",
+            value: "medium"
+          }, {
+            label: "High Fan",
+            value: "high"
+          }]
+        })]
+      }), (0, _emberDataFactoryGuy.make)("control-group", {
+        controls: [(0, _emberDataFactoryGuy.make)("blinds", {
+          icon: "blinds",
+          label: "All blinds"
+        }), (0, _emberDataFactoryGuy.make)("blinds", {
+          label: "Bathroom"
+        }), (0, _emberDataFactoryGuy.make)("blinds", {
+          label: "Living Room"
+        }), (0, _emberDataFactoryGuy.make)("blinds", {
+          label: "Bedroom"
+        })]
+      })]
+    });
+    var lightAccessory = (0, _emberDataFactoryGuy.make)("accessory", {
+      value: "on"
+    });
+    var lightsSection = (0, _emberDataFactoryGuy.make)("section", {
+      id: "section-lights",
+      position: 3,
+      icon: "lights",
+      translationKey: "Lights",
+      sectionType: "control_group",
+      controlGroups: [(0, _emberDataFactoryGuy.make)("control-group", {
+        controls: [(0, _emberDataFactoryGuy.make)("light", {
+          icon: "light",
+          label: "All lights"
+        }), (0, _emberDataFactoryGuy.make)("scene", {
+          label: "Relax mode"
+        })]
+      }), (0, _emberDataFactoryGuy.make)("control-group", {
+        controls: [(0, _emberDataFactoryGuy.make)("stateful-light", {
+          label: "Bathroom",
+          icon: "bathroom-light"
+        }), (0, _emberDataFactoryGuy.make)("stateful-light", {
+          label: "Relax mode",
+          accessory: lightAccessory
+        })]
+      }), (0, _emberDataFactoryGuy.make)("control-group", {
+        controls: [(0, _emberDataFactoryGuy.make)("light", {
+          label: "Bedroom",
+          icon: "bedroom-light"
+        }), (0, _emberDataFactoryGuy.make)("scene", {
+          label: "Relax mode"
+        }), (0, _emberDataFactoryGuy.make)("scene", {
+          label: "Night mode"
+        }), (0, _emberDataFactoryGuy.make)("scene", {
+          label: "Main light"
+        }), (0, _emberDataFactoryGuy.make)("scene", {
+          label: "Reading light L"
+        }), (0, _emberDataFactoryGuy.make)("scene", {
+          label: "Reading light R"
+        })]
+      })]
+    });
+    var serviceSection = (0, _emberDataFactoryGuy.make)("section", {
+      id: "section-room",
+      position: 4,
+      icon: "room",
+      translationKey: "Service",
+      sectionType: "control_group",
+      controlGroups: [(0, _emberDataFactoryGuy.make)("control-group", {
+        controls: [(0, _emberDataFactoryGuy.make)("mur", {
+          id: "mur",
+          icon: "cleaner",
+          label: "Make up room",
+          description: "If “Make Up Room” is ON your room will be cleaned as soon as possible."
+        })]
+      }), (0, _emberDataFactoryGuy.make)("control-group", {
+        controls: [(0, _emberDataFactoryGuy.make)("dnd", {
+          id: "dnd",
+          icon: "do-not-disturb",
+          description: "As long as “Do Not Disturb” is ON your room will not be cleaned.",
+          label: "Do not disturb"
+        })]
+      })]
+    });
+    var tvSection = (0, _emberDataFactoryGuy.make)("section", {
+      id: "section-tv",
+      position: 0,
+      icon: "radio-tower",
+      translationKey: "TV Channels",
+      tvControlType: "IR",
+      sectionType: "tv_control"
+    });
+    var chromecastSection = (0, _emberDataFactoryGuy.make)("section", {
+      id: "section-chromecast",
+      position: 1,
+      icon: "chromecast",
+      translationKey: "Chromecast",
+      sectionType: "chromecast"
+    });
+    return (0, _emberDataFactoryGuy.makeList)("page", 1, {
+      id: "room-control",
+      icon: "home",
+      sections: [tvSection, chromecastSection, lightsSection, climateSection, serviceSection]
+    });
+  }
+
+  function makeTVChannels() {
+    (0, _emberDataFactoryGuy.make)("genre-sd");
+    (0, _emberDataFactoryGuy.make)("genre-hd");
+    (0, _emberDataFactoryGuy.make)("genre-tv");
+    (0, _emberDataFactoryGuy.make)("genre-news");
+    (0, _emberDataFactoryGuy.make)("genre-sport");
+    (0, _emberDataFactoryGuy.make)("genre-documentary");
+    (0, _emberDataFactoryGuy.make)("genre-economy");
+    (0, _emberDataFactoryGuy.make)("genre-kids");
+    (0, _emberDataFactoryGuy.make)("genre-music");
+    (0, _emberDataFactoryGuy.make)("genre-entertainment");
+    (0, _emberDataFactoryGuy.make)("locale-de");
+    (0, _emberDataFactoryGuy.make)("locale-en");
+    (0, _emberDataFactoryGuy.make)("locale-fr");
+    (0, _emberDataFactoryGuy.make)("locale-ar");
+    (0, _emberDataFactoryGuy.make)("locale-ru");
+    (0, _emberDataFactoryGuy.make)("locale-nl");
+    (0, _emberDataFactoryGuy.make)("locale-es");
+    (0, _emberDataFactoryGuy.make)("locale-ro");
+    (0, _emberDataFactoryGuy.make)("locale-pl");
+
+    var filteredChannels = _tvChannels.default.filterBy("value");
+
+    var configTvChannels = [];
+    filteredChannels.forEach(function (tvChannel) {
+      var position = tvChannel.position;
+      var value = tvChannel.value;
+      delete tvChannel.position;
+      var configTvChannel = (0, _emberDataFactoryGuy.make)("config-tv-channel", {
+        value: value,
+        position: position,
+        tvChannel: tvChannel
+      });
+      configTvChannels.push(configTvChannel);
+    });
+    return configTvChannels;
+  }
+});
+;define("dummy/utils/statechart", ["exports", "ember-statecharts/utils/statechart"], function (_exports, _statechart) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  Object.defineProperty(_exports, "default", {
+    enumerable: true,
+    get: function get() {
+      return _statechart.default;
+    }
+  });
+});
+;define("dummy/utils/tv-channels", ["exports"], function (_exports) {
+  "use strict";
+
+  Object.defineProperty(_exports, "__esModule", {
+    value: true
+  });
+  _exports.default = void 0;
+  var _default = [{
+    id: "ard",
+    title: "ARD",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/das-erste.png",
+    value: "84",
+    position: 8
+  }, {
+    id: "zdf",
+    title: "ZDF",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/zdf.png",
+    value: "426",
+    position: 21
+  }, {
+    id: "hr",
+    title: "HR",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/hr-fernsehen.png",
+    value: "137",
+    position: 13
+  }, {
+    id: "br",
+    title: "BR",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/br.png",
+    value: "56",
+    position: 6
+  }, {
+    id: "mdr",
+    title: "MDR",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "ndr",
+    title: "NDR",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/ndr-fernsehen.png",
+    value: "214",
+    position: 16
+  }, {
+    id: "wdr",
+    title: "WDR",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/wdr-fernsehen.png",
+    value: "419",
+    position: 20
+  }, {
+    id: "pro-7",
+    title: "Pro 7",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "sat1",
+    title: "SAT1",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "rtl",
+    title: "RTL",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "rtl-2",
+    title: "RTL 2",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "vox",
+    title: "VOX",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "kabel-1",
+    title: "Kabel 1",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "3sat",
+    title: "3 SAT",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/3sat.png",
+    value: "12",
+    position: 1
+  }, {
+    id: "arte",
+    title: "ARTE",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/arte.png",
+    value: "28",
+    position: 4
+  }, {
+    id: "dmax",
+    title: "DMAX",
+    locales: ["de"],
+    genres: ["tv"],
+    logo: "cortana-engine/tv-channels/dmax.png",
+    value: "106",
+    position: 11
+  }, {
+    id: "sixx",
+    title: "Sixx",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "welt",
+    title: "Welt",
+    locales: ["de"],
+    genres: ["news"]
+  }, {
+    id: "n-tv",
+    title: "n - tv",
+    locales: ["de"],
+    genres: ["news"]
+  }, {
+    id: "tagesschau24",
+    title: "Tagesschau24",
+    locales: ["de"],
+    genres: ["news"]
+  }, {
+    id: "zdf-neo",
+    title: "ZDF neo",
+    locales: ["de"],
+    genres: ["documentary"],
+    logo: "cortana-engine/tv-channels/zdf_neo.png",
+    value: "430",
+    position: 23
+  }, {
+    id: "zdf-info",
+    title: "ZDF info",
+    locales: ["de"],
+    genres: ["documentary"],
+    logo: "cortana-engine/tv-channels/zdf.info.png",
+    value: "428",
+    position: 22
+  }, {
+    id: "kabel-1-doku",
+    title: "Kabel 1 Doku",
+    locales: ["de"],
+    genres: ["documentary"]
+  }, {
+    id: "pro-7-maxx",
+    title: "Pro 7 Maxx",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "euronews-german",
+    title: "Euronews Deutsch",
+    locales: ["de"],
+    genres: ["news"],
+    logo: "cortana-engine/tv-channels/euronews.png",
+    value: "115",
+    position: 12
+  }, {
+    id: "eurosport-german",
+    title: "Eurosport Deutsch",
+    locales: ["de"],
+    genres: ["sport"]
+  }, {
+    id: "super-rtl",
+    title: "Super RTL",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "n24-doku",
+    title: "N24 Doku",
+    locales: ["de"],
+    genres: ["news"]
+  }, {
+    id: "tele5",
+    title: "Tele5",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "bbc-world-news",
+    title: "BBC World News",
+    locales: ["en"],
+    genres: ["news"],
+    logo: "cortana-engine/tv-channels/bbc-world-news.png",
+    value: "41",
+    position: 5
+  }, {
+    id: "sky-news",
+    title: "Sky News",
+    locales: ["en"],
+    genres: ["news"],
+    logo: "cortana-engine/tv-channels/sky-news.png",
+    value: "317",
+    position: 19
+  }, {
+    id: "bloomberg-tv-europe",
+    title: "Bloomberg TV Europe",
+    locales: ["en"],
+    genres: ["economy"]
+  }, {
+    id: "cnbc-europe",
+    title: "CNBC Europe",
+    locales: ["en"],
+    genres: ["news"]
+  }, {
+    id: "cnn-international-europe",
+    title: "CNN International Europe",
+    locales: ["en"],
+    genres: ["news"],
+    logo: "cortana-engine/tv-channels/cnn.png",
+    value: "73",
+    position: 7
+  }, {
+    id: "kika",
+    title: "KIKA",
+    locales: ["de"],
+    genres: ["kids"],
+    logo: "cortana-engine/tv-channels/kika.png",
+    value: "161",
+    position: 14
+  }, {
+    id: "disney-channel",
+    title: "Disney",
+    locales: ["de"],
+    genres: ["kids"],
+    logo: "cortana-engine/tv-channels/disney-channel.png",
+    value: "92",
+    position: 9
+  }, {
+    id: "nickelodeon-german",
+    title: "Nickelodeon Deutsch",
+    locales: ["de"],
+    genres: ["kids"]
+  }, {
+    id: "viva",
+    title: "VIVA",
+    locales: ["de"],
+    genres: ["music"]
+  }, {
+    id: "mtv-germany",
+    title: "MTV",
+    locales: ["de"],
+    genres: ["music"],
+    logo: "cortana-engine/tv-channels/mtv.png",
+    value: "195",
+    position: 15
+  }, {
+    id: "euronews-french",
+    title: "Euronews Französisch",
+    locales: ["fr"],
+    genres: ["news"]
+  }, {
+    id: "france-24",
+    title: "France 24",
+    locales: ["fr"],
+    genres: ["news"]
+  }, {
+    id: "france-24-english",
+    title: "France 24 Englisch",
+    locales: ["en"],
+    genres: ["news"]
+  }, {
+    id: "france-24-arabic",
+    title: "France 24 Arabisch",
+    locales: ["ar"],
+    genres: ["news"]
+  }, {
+    id: "france-2",
+    title: "France 2",
+    locales: ["fr"],
+    genres: ["tv"]
+  }, {
+    id: "tv5-monde",
+    title: "TV5 Monde",
+    locales: ["fr"],
+    genres: ["news"]
+  }, {
+    id: "rossija-1",
+    title: "Rossija 1",
+    locales: ["ru"],
+    genres: ["tv"]
+  }, {
+    id: "bvn",
+    title: "BVN",
+    locales: ["nl"],
+    genres: ["tv"]
+  }, {
+    id: "tve-internacional",
+    title: "TVE Internacional",
+    locales: ["es"],
+    genres: ["news"]
+  }, {
+    id: "aljazeera",
+    title: "Aljazeera",
+    locales: ["ar"],
+    genres: ["news"]
+  }, {
+    id: "aljazeera-english",
+    title: "Aljazeera Englisch",
+    locales: ["en"],
+    genres: ["news"],
+    logo: "cortana-engine/tv-channels/al-jazeera-eng.png",
+    value: "18",
+    position: 2
+  }, {
+    id: "nhk-world",
+    title: "NHK World",
+    locales: ["en"],
+    genres: ["news"],
+    logo: "cortana-engine/tv-channels/nhk-world-tv.png",
+    value: "223",
+    position: 17
+  }, {
+    id: "telesur",
+    title: "TeleSUR",
+    locales: ["es"],
+    genres: ["news"]
+  }, {
+    id: "orf-1",
+    title: "ORF 1",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "puls-4",
+    title: "Puls 4",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "atv",
+    title: "ATV",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "sf-1",
+    title: "SF 1",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "sf-2",
+    title: "SF 2",
+    locales: ["de"],
+    genres: ["tv"]
+  }, {
+    id: "sf-info",
+    title: "SF INFO",
+    locales: ["de"],
+    genres: ["news"]
+  }, {
+    id: "sport-1",
+    title: "Sport 1",
+    locales: ["de"],
+    genres: ["sport"]
+  }, {
+    id: "eurosport-2-german",
+    title: "Eurosport 2 Deutsch",
+    locales: ["de"],
+    genres: ["sport"]
+  }, {
+    id: "euronews",
+    title: "Euronews Englisch",
+    locales: ["en"],
+    genres: ["news"]
+  }, {
+    id: "eurosport",
+    title: "Eurosport Englisch",
+    locales: ["en"],
+    genres: ["sport"]
+  }, {
+    id: "eurosport-2",
+    title: "Eurosport 2 Englisch",
+    locales: ["en"],
+    genres: ["sport"]
+  }, {
+    id: "bbc-one",
+    title: "BBC One",
+    locales: ["en"],
+    genres: ["tv"]
+  }, {
+    id: "bbc-two",
+    title: "BBC Two",
+    locales: ["en"],
+    genres: ["tv"]
+  }, {
+    id: "channel-four",
+    title: "Channel Four",
+    locales: ["en"],
+    genres: ["tv"]
+  }, {
+    id: "fox-news",
+    title: "Fox News",
+    locales: ["en"],
+    genres: ["news"]
+  }, {
+    id: "bloomberg-us",
+    title: "Bloomberg US",
+    locales: ["en"],
+    genres: ["economy"]
+  }, {
+    id: "nickelodeon",
+    title: "Nickelodeon Englisch",
+    locales: ["en"],
+    genres: ["kids"],
+    logo: "cortana-engine/tv-channels/nickelodeon.png",
+    value: "225",
+    position: 18
+  }, {
+    id: "national-geographic",
+    title: "National Geographic",
+    locales: ["en"],
+    genres: ["entertainment"]
+  }, {
+    id: "travel-channel",
+    title: "Travel Channel",
+    locales: ["en"],
+    genres: ["entertainment"]
+  }, {
+    id: "discovery-channel",
+    title: "Discovery Channel",
+    locales: ["en"],
+    genres: ["entertainment"]
+  }, {
+    id: "espn",
+    title: "ESPN",
+    locales: ["en"],
+    genres: ["sport"]
+  }, {
+    id: "eurosport-french",
+    title: "Eurosport Französisch",
+    locales: ["fr"],
+    genres: ["sport"]
+  }, {
+    id: "tf-1",
+    title: "TF 1",
+    locales: ["fr"],
+    genres: ["tv"]
+  }, {
+    id: "russia-today",
+    title: "Russia Today",
+    locales: ["ru"],
+    genres: ["news"]
+  }, {
+    id: "tvr-international",
+    title: "TVR International",
+    locales: ["ro"],
+    genres: ["news"]
+  }, {
+    id: "tvp-polnia",
+    title: "TVP Polnia",
+    locales: ["pl"],
+    genres: ["news"]
+  }];
+  _exports.default = _default;
+});
+;
+
+;define('dummy/config/environment', [], function() {
+  var prefix = 'dummy';
+try {
+  var metaName = prefix + '/config/environment';
+  var rawConfig = document.querySelector('meta[name="' + metaName + '"]').getAttribute('content');
+  var config = JSON.parse(unescape(rawConfig));
+
+  var exports = { 'default': config };
+
+  Object.defineProperty(exports, '__esModule', { value: true });
+
+  return exports;
+}
+catch(err) {
+  throw new Error('Could not read config from meta tag with name "' + metaName + '".');
+}
+
+});
+
+;
+          if (!runningTests) {
+            require("dummy/app")["default"].create({"name":"cortana-engine","version":"1.13.0+328ca21a"});
+          }
+        

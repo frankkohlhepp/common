@@ -1,0 +1,22 @@
+{
+  "x-cache-status": "HIT",
+  "x-cache": "Miss from cloudfront",
+  "x-amz-version-id": "null",
+  "x-amz-server-side-encryption": "AES256",
+  "x-amz-cf-pop": "FRA56-P14",
+  "x-amz-cf-id": "dE1TPPwWanJswfQ2QOtMp8XZ1Y5s_dHomgHwjmZXN22e20kjv95Chw==",
+  "via": "1.1 e9a2119419258b95d7e2b6ceb32fa340.cloudfront.net (CloudFront)",
+  "vary": "Origin",
+  "status_code": 200,
+  "server": "nginx/1.27.4",
+  "last-modified": "Fri, 01 Sep 2023 08:41:33 GMT",
+  "expires": "Thu, 31 Dec 2037 23:55:55 GMT",
+  "content-type": "image/svg+xml",
+  "content-length": "190",
+  "cache-control": "max-age=315360000",
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
+  "access-control-allow-headers": "authorization",
+  "access-control-allow-credentials": "true",
+  "accept-ranges": "bytes"
+}

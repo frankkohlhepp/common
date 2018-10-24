@@ -1,0 +1,16 @@
+{
+  "server": "nginx/1.1.19",
+  "last-modified": "Mon, 10 Sep 2018 12:15:22 GMT",
+  "expires": "Wed, 24 Oct 2018 13:52:59 GMT",
+  "etag": "\"5b96605a-1f\"",
+  "date": "Wed, 24 Oct 2018 13:53:00 GMT",
+  "content-type": "text/plain",
+  "content-length": "31",
+  "connection": "keep-alive",
+  "cache-control": "no-cache",
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
+  "access-control-allow-headers": "authorization",
+  "access-control-allow-aredentials": "true",
+  "accept-ranges": "bytes"
+}

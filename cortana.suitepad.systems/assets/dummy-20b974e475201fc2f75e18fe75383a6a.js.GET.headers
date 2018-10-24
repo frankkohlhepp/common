@@ -1,0 +1,20 @@
+{
+  "x-cache": "Miss from cloudfront",
+  "x-amz-server-side-encryption": "AES256",
+  "x-amz-cf-pop": "FRA56-C1",
+  "x-amz-cf-id": "f-Ybw1_zOGEiuMNzdKhT_3ytIgfKDp255DP509qb1c9NcQ9YpWFOKA==",
+  "via": "1.1 29d33c5cd70a6501fde7bc2dba557906.cloudfront.net (CloudFront)",
+  "vary": "Accept-Encoding",
+  "status_code": 200,
+  "server": "AmazonS3",
+  "last-modified": "Tue, 22 Mar 2022 14:29:26 GMT",
+  "expires": "Tue, 01 Jan 2030 00:00:00 GMT",
+  "content-type": "application/javascript; charset=utf-8",
+  "content-length": "136786",
+  "cache-control": "max-age=63072000, public",
+  "access-control-allow-origin": "*",
+  "access-control-allow-methods": "GET, POST, PATCH, PUT, DELETE, OPTIONS",
+  "access-control-allow-headers": "authorization",
+  "access-control-allow-credentials": "true",
+  "accept-ranges": "bytes"
+}

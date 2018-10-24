@@ -1,0 +1,5 @@
+define('cortana-engine/config/environment', function() {
+  return {
+    default: {"modulePrefix":"cortana-engine","sentinel":{"host":"https://sentinel.staging.suitepad.engineering","namespace":"v1/project/production"},"api":{"host":"https://api.staging.suitepad.engineering","namespace":"v3"},"charlotte":{"host":"https://charlotte.suitepad.engineering","namespace":"v1"},"mediaHost":"https://api.staging.suitepad.engineering","MS_BETWEEN_IR_COMMANDS":250,"DEBOUNCE_SEND_EVENT_MS":3000,"DEBOUNCE_DISPLAY_ERROR_RECONNECT":2000,"HEALTHCHECK_INTERVAL":10000,"CONNECTION_TIMEOUT":5000,"DO_HEALTHCHECK":true,"MAX_CONNECTION_ATTEMPTS_PER_CONNECTION":3,"EXPONENTIAL_BACKOFF_TIME":100}
+  };
+});

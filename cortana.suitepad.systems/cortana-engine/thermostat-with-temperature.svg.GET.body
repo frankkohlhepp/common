@@ -1,0 +1,17 @@
+<svg id="Layer_1" data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 88.88 65.04">
+  <defs>
+    <style>
+      .cls-1 {
+        isolation: isolate;
+        font-size: 31px;
+        font-family: Lato-Heavy, Lato;
+        }
+    </style>
+  </defs>
+  <path d="M24.38,40.87V10.16a10.16,10.16,0,1,0-20.32,0h0V40.87a14.22,14.22,0,1,0,20.32,0ZM14.22,60.94h0a10.14,10.14,0,0,1-6.1-18.26V10.16a6.1,6.1,0,1,1,12.19-.49,4,4,0,0,1,0,.49V42.68a10.14,10.14,0,0,1-6.09,18.26Z" transform="translate(0)"/>
+  <text class="cls-1" transform="translate(40.04 26.75)">
+    24°
+  </text>
+  <circle cx="14.28" cy="50.83" r="6.09"/>
+  <rect x="12.28" y="36.56" width="4" height="14.27"/>
+</svg>

@@ -1,0 +1,1874 @@
+(function() {
+  'use strict';
+  var app,
+    __slice = [].slice;
+
+  app = angular.module('spRoute', ['ngRoute', 'ui.router']);
+
+  app.provider('spUiRoute', function($stateProvider, $urlRouterProvider) {
+    var componentsPath, getTemplatePath, viewsPath,
+      _this = this;
+    componentsPath = "app/components";
+    viewsPath = "views";
+    getTemplatePath = function(comp, view) {
+      return "" + componentsPath + "/" + comp + "/views/" + (view || comp) + ".html";
+    };
+    this._controllers = {};
+    this.setInvokeQueue = function(queue) {
+      var provider, _i, _len;
+      this._controllers = {};
+      for (_i = 0, _len = queue.length; _i < _len; _i++) {
+        provider = queue[_i];
+        if (provider[0] === '$controllerProvider') {
+          this._controllers[provider[2][0]] = provider[2][1];
+        }
+      }
+      return this;
+    };
+    this.getRoute = function(controller, resolve) {
+      var comp, ctrl, view, _i, _ref;
+      _ref = controller.split('.'), comp = 2 <= _ref.length ? __slice.call(_ref, 0, _i = _ref.length - 1) : (_i = 0, []), ctrl = _ref[_i++];
+      view = ctrl.toLowerCase();
+      return {
+        templateUrl: function() {
+          return getTemplatePath(comp, view);
+        },
+        controller: "" + (comp.join('.')) + "." + ctrl + "Controller",
+        resolve: resolve
+      };
+    };
+    this.setComponentsPath = function(comp) {
+      return componentsPath = comp;
+    };
+    this.otherwise = function(state) {
+      $urlRouterProvider.otherwise(state);
+      return _this;
+    };
+    this.state = function(stateName, comp, options) {
+      var ctrl, layout, lookupComp, resolver, stateOptions, view, _i, _j, _ref, _ref1, _ref2;
+      options = options || {};
+      if (!stateName || !comp) {
+        throw new Error("State name and component name are required");
+      }
+      _ref = comp.split('.'), comp = 2 <= _ref.length ? __slice.call(_ref, 0, _i = _ref.length - 1) : (_i = 0, []), ctrl = _ref[_i++];
+      view = ctrl.toLowerCase();
+      stateOptions = {
+        resolve: options.resolve
+      };
+      stateOptions.url = options.url;
+      if (comp.length && ctrl) {
+        stateOptions.controller = "" + (comp.join('.')) + "." + ctrl + "Controller";
+      }
+      resolver = (_ref1 = _this._controllers[stateOptions.controller]) != null ? _ref1.resolve : void 0;
+      if (resolver != null) {
+        stateOptions.resolve = resolver;
+      }
+      if (!options.layout) {
+        stateOptions.templateUrl = getTemplatePath(comp, view);
+        stateOptions.abstract = options.abstract;
+      } else {
+        if (options.layout.indexOf('.') > 0) {
+          _ref2 = options.layout.split('.'), lookupComp = 2 <= _ref2.length ? __slice.call(_ref2, 0, _j = _ref2.length - 1) : (_j = 0, []), layout = _ref2[_j++];
+        } else {
+          lookupComp = comp.length ? comp[0] : ctrl;
+          layout = options.layout;
+        }
+        stateOptions.templateUrl = getTemplatePath(lookupComp, "layouts/" + layout);
+        stateOptions.abstract = true;
+      }
+      $stateProvider.state(stateName, stateOptions);
+      return _this;
+    };
+    this.$get = function() {
+      return {
+        getTemplatePath: getTemplatePath
+      };
+    };
+    return this;
+  });
+
+  app.provider('spRoute', function($routeProvider) {
+    var componentsPath, getTemplatePath, viewsPath;
+    componentsPath = "app/components";
+    viewsPath = "views";
+    getTemplatePath = function(comp, view) {
+      return "" + componentsPath + "/" + comp + "/views/" + (view || comp) + ".html";
+    };
+    this.getRoute = function(controller, resolve) {
+      var comp, ctrl, view, _i, _ref;
+      _ref = controller.split('.'), comp = 2 <= _ref.length ? __slice.call(_ref, 0, _i = _ref.length - 1) : (_i = 0, []), ctrl = _ref[_i++];
+      view = ctrl.toLowerCase();
+      return {
+        templateUrl: function() {
+          return getTemplatePath(comp, view);
+        },
+        controller: "" + (comp.join('.')) + "." + ctrl + "Controller",
+        resolve: resolve
+      };
+    };
+    this.setComponentsPath = function(comp) {
+      return componentsPath = comp;
+    };
+    this.setViewsPath = function(p) {
+      return viewsPath = p;
+    };
+    this.when = function() {
+      var args, path;
+      path = arguments[0], args = 2 <= arguments.length ? __slice.call(arguments, 1) : [];
+      $routeProvider.when(path, this.getRoute.apply(this, args));
+      return this;
+    };
+    this.otherwise = function() {
+      var args;
+      args = 1 <= arguments.length ? __slice.call(arguments, 0) : [];
+      $routeProvider.otherwise(this.getRoute.apply(this, args));
+      return this;
+    };
+    this.$get = function() {
+      return {
+        getTemplatePath: getTemplatePath
+      };
+    };
+    return this;
+  });
+
+  app.run(function($route) {});
+
+}).call(this);
+
+(function() {
+  var app,
+    __slice = [].slice;
+
+  app = angular.module('spBase', ['pascalprecht.translate']);
+
+  app.provider("spTranslate", function($translateProvider) {
+    var dicts,
+      _this = this;
+    dicts = {};
+    this.pushTranslation = function(key, trDict) {
+      if (!key in dicts) {
+        dicts[key] = trDict;
+      } else {
+        dicts[key] = jQuery.extend(true, {}, dicts[key], trDict);
+      }
+      $translateProvider.translations(key, dicts[key]);
+      return _this;
+    };
+    this.preferredLanguage = function(key) {
+      return $translateProvider.preferredLanguage(key);
+    };
+    this.$get = function($translate) {
+      return {
+        use: function() {
+          var useFn;
+          useFn = $translate.uses || $translate.use;
+          return useFn.apply($translate, arguments);
+        }
+      };
+    };
+    return this;
+  });
+
+  this;
+
+  app.factory("signalerService", function($rootScope) {
+    var Signaler, signaler;
+    Signaler = (function() {
+      function Signaler(rootScope) {
+        this.rootScope = rootScope;
+      }
+
+      Signaler.prototype.formatSignal = function(source, event) {
+        return "" + source + ":" + event;
+      };
+
+      Signaler.prototype.on = function(source, event, callback) {
+        return this.rootScope.$on(this.formatSignal(source, event), function(ev, args) {
+          return callback(args);
+        });
+      };
+
+      Signaler.prototype.send = function(source, event, args) {
+        return this.rootScope.$broadcast(this.formatSignal(source, event), args);
+      };
+
+      return Signaler;
+
+    })();
+    signaler = new Signaler($rootScope);
+    return {
+      on: function() {
+        return signaler.on.apply(signaler, arguments);
+      },
+      send: function() {
+        return signaler.send.apply(signaler, arguments);
+      }
+    };
+  });
+
+  this.SPBase = (function() {
+    function SPBase() {}
+
+    SPBase.FlowMachine = (function() {
+      function FlowMachine() {}
+
+      FlowMachine.Base = (function() {
+        function Base(definition, C) {
+          this.options = {};
+          if (definition) {
+            definition.events.push({
+              name: 'reset',
+              from: '*',
+              to: 'none'
+            });
+            definition.callbacks.onenternone = "@clearTimer";
+            this.definition = this.jsonToDefinition(definition);
+            this.definition.target = this;
+            StateMachine.create(this.definition);
+            if (definition.args) {
+              this.args = definition.args;
+            }
+            if (definition.options) {
+              this.options = definition.options;
+            }
+          }
+          this.timer = null;
+          if (!this.args) {
+            this.args = {};
+          }
+          this.args.hasError = false;
+          this.startup();
+          this;
+        }
+
+        Base.prototype.option = function(path) {
+          var curr, pathSplit, _i, _len;
+          pathSplit = path.split(".");
+          if (pathSplit.length === 0) {
+            return null;
+          }
+          curr = this.options;
+          for (_i = 0, _len = pathSplit.length; _i < _len; _i++) {
+            path = pathSplit[_i];
+            if (curr.hasOwnProperty(path)) {
+              curr = curr[path];
+            } else {
+              return null;
+            }
+          }
+          return curr;
+        };
+
+        Base.prototype._reset = function() {
+          this.reset();
+          this.clearTimer();
+          return this.startup();
+        };
+
+        Base.prototype.clearTimer = function() {
+          if (this.timer) {
+            return clearTimeout(this.timer);
+          }
+        };
+
+        Base.prototype.startTimer = function(time) {
+          var self;
+          self = this;
+          return this.timer = setTimeout(function() {
+            self._reset();
+            return $rootScope.$apply();
+          }, time);
+        };
+
+        Base.prototype.jsonToDefinition = function(definition) {
+          var cb, k, result;
+          result = {};
+          result.events = {};
+          result.callbacks = {};
+          result.events = definition.events;
+          for (k in definition.callbacks) {
+            cb = definition.callbacks[k].replace('@', 'this.');
+            result.callbacks[k] = eval(cb);
+          }
+          return result;
+        };
+
+        Base.prototype.sendDummyRequest = function(event, from, to, options) {
+          var self;
+          options = options || {};
+          self = this;
+          return setTimeout(function() {
+            var response;
+            response = {
+              status: options.status || self.args.status || 200
+            };
+            if (typeof options.complete === "function") {
+              options.complete(response);
+            }
+            return typeof options.apply === "function" ? options.apply() : void 0;
+          }, 1000);
+        };
+
+        Base.prototype.setCurrentItem = function(event, from, to, options) {
+          return this.args.currentItem = options.item;
+        };
+
+        Base.prototype.clearCurrentItem = function(event, from, to, options) {
+          return this.args.currentItem = null;
+        };
+
+        Base.prototype.clearErrors = function(event, from, to, options) {
+          this.args.hasError = false;
+          return this.args.errors = {};
+        };
+
+        Base.prototype.cleanup = function(event, from, to, options) {
+          this.clearErrors.call(this, event, from, to, options);
+          return this.clearCurrentItem.call(this, event, from, to, options);
+        };
+
+        Base.prototype.ensureAvailability = function(event, from, to, options) {
+          var machine;
+          machine = this;
+          return setTimeout(function() {
+            var response;
+            response = {
+              status: 200
+            };
+            if (typeof options.complete === "function") {
+              options.complete(response);
+            }
+            return typeof options.apply === "function" ? options.apply() : void 0;
+          }, 2000);
+        };
+
+        return Base;
+
+      })();
+
+      return FlowMachine;
+
+    })();
+
+    SPBase.Controller = (function() {
+      function Controller() {}
+
+      Controller.Base = (function() {
+        Base.appName = 'Suitepad';
+
+        Base.register = function(name) {
+          var tmp, x, _i, _ref;
+          if (name.indexOf('.') === -1) {
+            throw new Error("No component name given in " + name);
+          }
+          _ref = name.split('.'), tmp = 2 <= _ref.length ? __slice.call(_ref, 0, _i = _ref.length - 1) : (_i = 0, []), x = _ref[_i++];
+          this.component = tmp.join('.');
+          return angular.module(this.appName).controller("" + name + "Controller", this);
+        };
+
+        Base.depMap = {};
+
+        Base.inject = function() {
+          var args, dissect, i, splitter, _i, _ref;
+          args = 1 <= arguments.length ? __slice.call(arguments, 0) : [];
+          splitter = " as ";
+          for (i = _i = 0, _ref = args.length; 0 <= _ref ? _i < _ref : _i > _ref; i = 0 <= _ref ? ++_i : --_i) {
+            dissect = args[i].split(splitter);
+            if (dissect.length === 2) {
+              this.depMap[dissect[0]] = dissect[1];
+              args[i] = dissect[0];
+            }
+          }
+          args.push('spRoute');
+          return this.$inject = args;
+        };
+
+        function Base() {
+          var args, finalKey, fn, index, k, key, keys, tmp, _i, _j, _len, _len1, _ref, _ref1;
+          args = 1 <= arguments.length ? __slice.call(arguments, 0) : [];
+          _ref = this.constructor.$inject;
+          for (index = _i = 0, _len = _ref.length; _i < _len; index = ++_i) {
+            key = _ref[index];
+            if (this.constructor.depMap && key in this.constructor.depMap) {
+              key = this.constructor.depMap[key];
+            }
+            keys = key.split('.');
+            finalKey = keys.splice(-1);
+            tmp = this;
+            for (_j = 0, _len1 = keys.length; _j < _len1; _j++) {
+              k = keys[_j];
+              tmp[k] || (tmp[k] = {});
+              tmp = tmp[k];
+            }
+            tmp[finalKey] = args[index];
+          }
+          if (this.$scope) {
+            _ref1 = this.constructor.prototype.methods || {};
+            for (key in _ref1) {
+              fn = _ref1[key];
+              if (typeof fn !== 'function') {
+                continue;
+              }
+              this.$scope[key] = (typeof fn.bind === "function" ? fn.bind(this) : void 0) || _.bind(fn, this);
+            }
+          }
+          if (typeof this.initialize === "function") {
+            this.initialize();
+          }
+        }
+
+        Base.prototype.template = function(name) {
+          return this.spRoute.getTemplatePath(this.constructor.component, name);
+        };
+
+        return Base;
+
+      })();
+
+      return Controller;
+
+    }).call(this);
+
+    SPBase.Model = (function() {
+      var Finder;
+
+      function Model() {}
+
+      Model.Base = (function() {
+        Base._pk = 'id';
+
+        Base._attrs = [];
+
+        Base._hasMany = {};
+
+        Base._comp = null;
+
+        Base.$batch = {};
+
+        Base.batchKey = function(key) {
+          return this._bk = key;
+        };
+
+        Base.primaryKey = function(pk) {
+          return this._pk = pk;
+        };
+
+        Base.attributes = function() {
+          var args;
+          args = 1 <= arguments.length ? __slice.call(arguments, 0) : [];
+          return this._attrs = args;
+        };
+
+        Base.hasMany = function(name, options) {
+          var _base;
+          (_base = this._hasMany)[this] || (_base[this] = {});
+          return this._hasMany[this][name] = options;
+        };
+
+        Base.register = function(name, options) {
+          var appName, cmp, inject, klass, _i, _ref;
+          _ref = name.split('.'), appName = _ref[0], cmp = 3 <= _ref.length ? __slice.call(_ref, 1, _i = _ref.length - 1) : (_i = 1, []), name = _ref[_i++];
+          if (appName == null) {
+            throw new Error("No app name given");
+          }
+          if (name == null) {
+            throw new Error("No model name given");
+          }
+          this.component = cmp.join('.');
+          app = angular.module(appName);
+          klass = this;
+          options || (options = {});
+          if (!options.hasOwnProperty('localized')) {
+            options.localized = true;
+          }
+          inject = options.inject || [];
+          inject.unshift('$batch');
+          inject.push(function() {
+            var $batch, args, batch, index, injections, inst, n, _j, _len, _ref1;
+            $batch = arguments[0], args = 2 <= arguments.length ? __slice.call(arguments, 1) : [];
+            injections = {};
+            args.unshift($batch);
+            _ref1 = inject.slice(0, -1);
+            for (index = _j = 0, _len = _ref1.length; _j < _len; index = ++_j) {
+              n = _ref1[index];
+              injections[n] = args[index];
+            }
+            batch = options.localized ? $batch.getLocalized() : $batch.get();
+            inst = Finder.instance(name, klass, injections, batch[klass._bk]);
+            inst._localized = options.localized;
+            $batch.promise().then(function() {
+              var data;
+              data = options.localized ? $batch.getLocalized() : $batch.get();
+              return inst.setData(data[klass._bk]);
+            });
+            return inst;
+          });
+          return app.factory(name, inject);
+        };
+
+        Base.localeChanged = function($batch) {
+          var batch, finder, name, _ref, _results;
+          batch = $batch.getLocalized();
+          _ref = Finder._instances;
+          _results = [];
+          for (name in _ref) {
+            finder = _ref[name];
+            if (finder._localized) {
+              _results.push(finder.setData(batch[finder.klass._bk]));
+            }
+          }
+          return _results;
+        };
+
+        Base.prototype.setData = function(data) {
+          var key, _i, _len, _ref, _results;
+          _ref = this.constructor._attrs;
+          _results = [];
+          for (_i = 0, _len = _ref.length; _i < _len; _i++) {
+            key = _ref[_i];
+            _results.push(this[key] = data[key]);
+          }
+          return _results;
+        };
+
+        function Base(data, injections) {
+          var name, options, _ref,
+            _this = this;
+          this.injections = injections;
+          this.setData(data);
+          _ref = this.constructor._hasMany[this.constructor];
+          for (name in _ref) {
+            options = _ref[name];
+            this[name] = (function(options) {
+              return function() {
+                return _this.injections[options["class"]].find(_this[options.key]);
+              };
+            })(options);
+          }
+          if (typeof this.initialize === "function") {
+            this.initialize();
+          }
+        }
+
+        return Base;
+
+      })();
+
+      Finder = (function() {
+        Finder._instances = {};
+
+        Finder.instance = function(modelName, klass, injections, data) {
+          var _base;
+          (_base = this._instances)[modelName] || (_base[modelName] = new Finder(klass, injections, data));
+          return this._instances[modelName];
+        };
+
+        function Finder(klass, injections, data) {
+          var key, value, _ref, _ref1;
+          this.klass = klass;
+          this.injections = injections;
+          this.data = data != null ? data : [];
+          this._im = {};
+          _ref1 = (_ref = this.klass.finder) != null ? _ref : {};
+          for (key in _ref1) {
+            value = _ref1[key];
+            this[key] = value;
+          }
+        }
+
+        Finder.prototype.setData = function(data) {
+          var id, model, _ref, _results;
+          this.data = data;
+          _ref = this._im;
+          _results = [];
+          for (id in _ref) {
+            model = _ref[id];
+            _results.push(model.setData(this._dataForId(model[this.klass._pk])));
+          }
+          return _results;
+        };
+
+        Finder.prototype.instance = function(args, injections) {
+          var model, pk;
+          if (args) {
+            pk = this.klass._pk;
+            model = this._im[args[pk]];
+            if (!model) {
+              model = this._im[args[pk]] = new this.klass(args, injections);
+            }
+            return model;
+          }
+        };
+
+        Finder.prototype.findAll = function() {
+          var _this = this;
+          return this.data.map(function(el) {
+            return _this.instance(el, _this.injections);
+          });
+        };
+
+        Finder.prototype.find = function(id) {
+          var _ref,
+            _this = this;
+          if (id instanceof Array) {
+            return id.map(function(el) {
+              return _this.find(el);
+            }).filter(function(el) {
+              return el;
+            });
+          } else {
+            return (_ref = this._im[id]) != null ? _ref : this.instance(this._dataForId(id), this.injections);
+          }
+        };
+
+        Finder.prototype._dataForId = function(id) {
+          var result,
+            _this = this;
+          result = this.data.filter(function(el) {
+            return el[_this.klass._pk] === id;
+          });
+          return result[0];
+        };
+
+        return Finder;
+
+      })();
+
+      return Model;
+
+    }).call(this);
+
+    return SPBase;
+
+  }).call(this);
+
+}).call(this);
+
+(function() {
+  var app;
+
+  app = angular.module('spBatch', ['spBase']);
+
+}).call(this);
+
+(function() {
+  var Session, app;
+
+  Session = (function() {
+    var sessionToken;
+
+    sessionToken = null;
+
+    function Session($http, $q, signaler) {
+      this.$http = $http;
+      this.$q = $q;
+      this.signaler = signaler;
+      this.session = {};
+      this.deferredSession = this.$q.defer();
+      this.signaled = false;
+      this.deviceId = null;
+    }
+
+    Session.prototype.setHotelToken = function(hotelToken) {
+      this.hotelToken = hotelToken;
+    };
+
+    Session.prototype.setHostName = function(hostName) {
+      this.hostName = hostName;
+    };
+
+    Session.prototype.setAuthToken = function(token, expires, state) {
+      this.session.auth_token = token;
+      this.session.auth_token_expires_at = expires;
+      this.session.state = state;
+      return this.session;
+    };
+
+    Session.prototype.storeSession = function() {
+      var error;
+      if (sessionStorage) {
+        try {
+          sessionStorage.setItem('$session', JSON.stringify(this.session));
+          return sessionStorage.setItem('$session:deviceId', this.deviceId);
+        } catch (_error) {
+          error = _error;
+          return null;
+        }
+      }
+    };
+
+    Session.prototype.signalSuccess = function() {
+      if (!this.signaled) {
+        this.signaler.send("session", "loginSuccess", this.session);
+        return this.signaled = true;
+      }
+    };
+
+    Session.prototype.restoreSession = function() {
+      var _ref;
+      if (!this.session.auth_token && sessionStorage) {
+        this.session = (_ref = JSON.parse(sessionStorage.getItem('$session'))) != null ? _ref : {};
+        if (this.session.auth_token) {
+          this.deviceId = sessionStorage.getItem('$session:deviceId');
+        }
+      }
+      if (this.session.auth_token) {
+        this.signalSuccess(this.session);
+      }
+      return this.session;
+    };
+
+    Session.prototype.create = function(roomCode, guestName) {
+      return this.createByGuest(roomCode, guestName);
+    };
+
+    Session.prototype.createByGuest = function(roomCode, guestName) {
+      return this.doCreate({
+        url: '/authenticate/guest',
+        data: {
+          room_code: roomCode,
+          last_name: guestName,
+          hotel_uuid: this.hotelToken
+        }
+      });
+    };
+
+    Session.prototype.createByDevice = function(deviceId) {
+      var deferred;
+      this.deviceId = deviceId != null ? deviceId : null;
+      if (this.restoreSession().auth_token) {
+        deferred = this.$q.defer();
+        deferred.resolve(this.session);
+        return deferred.promise;
+      } else {
+        if (deviceId == null) {
+          this.deviceId = prompt('Device ID', '');
+        }
+        return this.doCreate({
+          url: '/authenticate/device',
+          data: {
+            uuid: this.deviceId
+          }
+        });
+      }
+    };
+
+    Session.prototype.createByIp = function() {
+      return this.doCreate({
+        url: '/authenticate/ip_address',
+        data: {
+          hotel_uuid: this.hotelToken
+        }
+      });
+    };
+
+    Session.prototype.createByServiceToken = function(token) {
+      return this.doCreate({
+        url: '/authenticate/service',
+        data: {
+          token: token
+        }
+      });
+    };
+
+    Session.prototype.doCreate = function(options) {
+      var deferred,
+        _this = this;
+      deferred = this.$q.defer();
+      if (options.data == null) {
+        options.data = {};
+      }
+      this.$http({
+        method: 'POST',
+        url: "" + this.hostName + options.url,
+        dataType: 'json',
+        data: options.data
+      }).success(function(session) {
+        _this.session = session;
+        if (_this.session.state === 'approved') {
+          _this.storeSession();
+          _this.signalSuccess(_this.session);
+          deferred.resolve(_this.session);
+          return _this.deferredSession.resolve(_this.session);
+        } else {
+          console.error(_this.session);
+          return deferred.reject(_this.session);
+        }
+      }).error(function(response) {
+        console.error(response);
+        return deferred.reject(response);
+      });
+      return deferred.promise;
+    };
+
+    Session.prototype.clear = function() {
+      this.session = {};
+      this.storeSession();
+      return this.signaled = false;
+    };
+
+    Session.prototype.get = function() {
+      return this.session;
+    };
+
+    Session.prototype.waitForSession = function() {
+      if (this.hasSession()) {
+        return RSVP.resolve(this.get);
+      }
+      return this.deferredSession.promise;
+    };
+
+    Session.prototype.http = function(options) {
+      var token;
+      if (this.hasSession()) {
+        if ((options.url != null) && !options.url.match(/^(http|https|ftp):\/\//)) {
+          options.url = "" + this.hostName + options.url;
+        }
+        token = "Token " + this.session.auth_token;
+        if (!options.headers) {
+          options.headers = {};
+        }
+        options.headers.Authorization = token;
+        return this.$http(options);
+      } else {
+        throw new Error('No session available');
+      }
+    };
+
+    Session.prototype.hasSession = function() {
+      return !!this.session.auth_token || !!this.restoreSession().auth_token;
+    };
+
+    return Session;
+
+  })();
+
+  app = angular.module('spBatch');
+
+  app.provider('$session', function() {
+    var authToken, authTokenExpiry, authTokenState, hostName, hotelToken;
+    hotelToken = null;
+    hostName = 'https://production-api.suitepad.de';
+    authToken = null;
+    authTokenExpiry = null;
+    authTokenState = null;
+    this.setAuthToken = function(token, expires, state) {
+      authToken = token;
+      authTokenExpiry = expires;
+      return authTokenState = state;
+    };
+    this.setHotelToken = function(token) {
+      return hotelToken = token;
+    };
+    this.setHostName = function(hn) {
+      return hostName = hn;
+    };
+    this.$get = function($http, $q, signalerService) {
+      var session;
+      session = new Session($http, $q, signalerService);
+      session.setHotelToken(hotelToken);
+      session.setHostName(hostName);
+      session.setAuthToken(authToken, authTokenExpiry, authTokenState);
+      return session;
+    };
+    return this;
+  });
+
+}).call(this);
+
+(function() {
+  var Batch, app;
+
+  Batch = (function() {
+    function Batch($session, $q) {
+      this.$session = $session;
+      this.$q = $q;
+      this.batch = null;
+      this.locale = 'en';
+      this._deferred = this.$q.defer();
+      this._http = this.$session.http.bind(this.$session);
+    }
+
+    Batch.prototype.isLoaded = function() {
+      return !!this.batch;
+    };
+
+    Batch.prototype.setLocale = function(locale) {
+      this.locale = locale;
+      return typeof moment !== "undefined" && moment !== null ? moment.lang(this.locale) : void 0;
+    };
+
+    Batch.prototype.load = function() {
+      var _this = this;
+      return this._http({
+        method: 'GET',
+        url: '/devices/batch',
+        dataType: 'json'
+      }).then(function(response) {
+        if (response.data != null) {
+          response = response.data;
+        }
+        _this.batch = response;
+        return _this._deferred.resolve(_this.batch);
+      }, function(response) {
+        _this.batch = null;
+        return _this._deferred.reject(response);
+      });
+    };
+
+    Batch.prototype.softLoad = function() {
+      if (this.isLoaded()) {
+        this._deferred.resolve(this);
+      } else {
+        this.load();
+      }
+      return this._deferred.promise;
+    };
+
+    Batch.prototype.promise = function() {
+      return this._deferred.promise;
+    };
+
+    Batch.prototype.clear = function() {
+      return this.batch = null;
+    };
+
+    Batch.prototype.get = function() {
+      if (this.batch != null) {
+        return this.batch;
+      } else {
+        return {};
+      }
+    };
+
+    Batch.prototype.getLocalized = function() {
+      var localizedData, res, _ref,
+        _this = this;
+      res = this.get();
+      if (res && res.locales) {
+        localizedData = $.grep(res.locales, function(e) {
+          return e.id === _this.locale;
+        });
+        return (_ref = localizedData[0]) != null ? _ref : {};
+      } else {
+        return {};
+      }
+    };
+
+    return Batch;
+
+  })();
+
+  app = angular.module('spBatch');
+
+  app.provider("$batch", function() {
+    var locale, _batch;
+    locale = null;
+    _batch = void 0;
+    this.setLocale = function(loc) {
+      return locale = loc;
+    };
+    this.$get = function($session, $q) {
+      if (_batch == null) {
+        _batch = new Batch($session, $q);
+      }
+      _batch.setLocale(locale);
+      return _batch;
+    };
+    return this;
+  });
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Page, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  Page = (function(_super) {
+    __extends(Page, _super);
+
+    function Page() {
+      _ref = Page.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    Page.register('spBatch.Page', {
+      inject: ['Item']
+    });
+
+    Page.batchKey('pages');
+
+    Page.attributes('id', 'title', 'position', 'clean_type', 'image_urls', 'category_id', 'item_ids', 'content', 'url', 'weather_location', 'weather_type', 'workflow', 'app_id', 'room_ids', 'survey_id', 'options');
+
+    Page.hasMany('items', {
+      "class": 'Item',
+      key: 'item_ids'
+    });
+
+    Page.prototype.fullType = function() {
+      switch (this.clean_type) {
+        case "information":
+          return "" + this.clean_type + "." + this.workflow;
+        default:
+          return this.clean_type;
+      }
+    };
+
+    Page.prototype.isItemImageSize = function(size) {
+      var _ref1, _ref2;
+      return ((_ref1 = this.options) != null ? (_ref2 = _ref1.item_image_size) != null ? typeof _ref2.toLowerCase === "function" ? _ref2.toLowerCase() : void 0 : void 0 : void 0) === size.toLowerCase();
+    };
+
+    return Page;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Category, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  Category = (function(_super) {
+    __extends(Category, _super);
+
+    function Category() {
+      _ref = Category.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    Category.register('spBatch.Category', {
+      inject: ['Page']
+    });
+
+    Category.batchKey('categories');
+
+    Category.attributes('id', 'title', 'page_ids', 'charges', 'code', 'options', 'has_dialog');
+
+    Category.hasMany('pages', {
+      "class": 'Page',
+      key: 'page_ids'
+    });
+
+    Category.prototype.hasPages = function() {
+      return this.pages.length > 0;
+    };
+
+    Category.prototype.hasPopup = function() {
+      var _ref1;
+      return (_ref1 = this.has_dialog) != null ? _ref1 : false;
+    };
+
+    Category.prototype.chargesForCurrency = function() {
+      var _this = this;
+      return $.grep(this.charges, function(charge, index) {
+        var _ref1;
+        return charge.currency_id === ((_ref1 = _this.injections.$hotel.currency) != null ? _ref1.id : void 0);
+      });
+    };
+
+    Category.prototype.getOption = function(key, def) {
+      var _ref1, _ref2;
+      if (def == null) {
+        def = null;
+      }
+      return (_ref1 = (_ref2 = this.options) != null ? _ref2[key] : void 0) != null ? _ref1 : def;
+    };
+
+    return Category;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var HSFinder, HomeScreen, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  HSFinder = (function() {
+    function HSFinder(_data, _instance, _injections) {
+      this._data = _data;
+      this._instance = _instance;
+      this._injections = _injections;
+      this._deviceClass = null;
+      this._screenSize = null;
+      this._roomCode = null;
+      this._bookingChannel = null;
+    }
+
+    HSFinder.prototype.deviceClass = function(_deviceClass) {
+      this._deviceClass = _deviceClass;
+      return this;
+    };
+
+    HSFinder.prototype.screenSize = function(_screenSize) {
+      this._screenSize = _screenSize;
+      return this;
+    };
+
+    HSFinder.prototype.roomCode = function(_roomCode) {
+      this._roomCode = _roomCode;
+      return this;
+    };
+
+    HSFinder.prototype.bookingChannel = function(_bookingChannel) {
+      this._bookingChannel = _bookingChannel;
+      return this;
+    };
+
+    HSFinder.prototype._deviceClassFilter = function(data) {
+      var _this = this;
+      return $.grep(data, function(e, index) {
+        return (e.device_classes != null) && (e.device_classes.length === 0 || e.device_classes.indexOf(_this._deviceClass) > -1);
+      });
+    };
+
+    HSFinder.prototype._roomCodeFilter = function(data) {
+      var tmp,
+        _this = this;
+      tmp = $.grep(data, function(e, index) {
+        return (e.room_codes != null) && e.room_codes.indexOf(_this._roomCode) > -1;
+      });
+      if (tmp.length > 0) {
+        return tmp;
+      } else {
+        return $.grep(data, function(e, index) {
+          return e.room_codes == null;
+        });
+      }
+    };
+
+    HSFinder.prototype._screenSizeFilter = function(data) {
+      var result,
+        _this = this;
+      data.sort(function(a, b) {
+        return a.device_width - b.device_width;
+      });
+      result = $.grep(data, function(homeScreen) {
+        return homeScreen.device_width >= _this._screenSize;
+      });
+      if (result.length > 0) {
+        return result;
+      } else {
+        return data.sort(function(a, b) {
+          return b.device_width - a.device_width;
+        });
+      }
+    };
+
+    HSFinder.prototype._bookingChannelFilter = function(data) {
+      var tmp,
+        _this = this;
+      if (this._bookingChannel != null) {
+        tmp = $.grep(data, function(e, index) {
+          return (e.booking_channels != null) && typeof e.booking_channels === 'object' && e.booking_channels.length > 0 && $.grep(e.booking_channels, function(ch) {
+            return ch === _this._bookingChannel;
+          }).length > 0;
+        });
+        if (tmp.length > 0) {
+          return tmp;
+        } else {
+          return $.grep(data, function(e, index) {
+            return (e.booking_channels == null) || typeof e.booking_channels !== 'object' || e.booking_channels.length === 0;
+          });
+        }
+      } else {
+        return $.grep(data, function(e, index) {
+          return (e.booking_channels == null) || typeof e.booking_channels !== 'object' || e.booking_channels.length === 0;
+        });
+      }
+    };
+
+    HSFinder.prototype.get = function() {
+      var data;
+      data = this._data.slice(0);
+      if (this._deviceClass != null) {
+        data = this._deviceClassFilter(data);
+      }
+      if (this._roomCode != null) {
+        data = this._roomCodeFilter(data);
+      }
+      if (this._screenSize != null) {
+        data = this._screenSizeFilter(data);
+      }
+      data = this._bookingChannelFilter(data);
+      return this._instance(data[0], this._injections);
+    };
+
+    return HSFinder;
+
+  })();
+
+  HomeScreen = (function(_super) {
+    __extends(HomeScreen, _super);
+
+    function HomeScreen() {
+      _ref = HomeScreen.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    HomeScreen.register('spBatch.HomeScreen');
+
+    HomeScreen.batchKey('home_screens');
+
+    HomeScreen.attributes('id', 'columns', 'rows', 'room_codes', 'tiles', 'device_width', 'booking_channels');
+
+    HomeScreen.prototype.initialize = function() {
+      return this.resetTiles();
+    };
+
+    HomeScreen.prototype.setData = function(data) {
+      HomeScreen.__super__.setData.apply(this, arguments);
+      return this.resetTiles();
+    };
+
+    HomeScreen.prototype.resetTiles = function() {
+      var tile, _i, _len, _ref1, _results;
+      this.tilesMap = {};
+      this.tileIds = [];
+      this.tileRects = [];
+      _ref1 = this.tiles;
+      _results = [];
+      for (_i = 0, _len = _ref1.length; _i < _len; _i++) {
+        tile = _ref1[_i];
+        this.tilesMap[tile.id] = tile;
+        this.tileIds.push(tile.id);
+        _results.push(this.tileRects.push(new Tiles.Rectangle(tile.x, tile.y, tile.width, tile.height)));
+      }
+      return _results;
+    };
+
+    HomeScreen.prototype.tileById = function(id) {
+      return this.tilesMap[id];
+    };
+
+    HomeScreen.finder = {
+      findForSession: function(session) {
+        var result, width;
+        width = $(window).width();
+        this.data.sort(function(a, b) {
+          return a.device_width - b.device_width;
+        });
+        result = $.grep(this.data, function(homeScreen) {
+          return homeScreen.device_width > width;
+        });
+        result = result[0];
+        if (result == null) {
+          result = this.data[this.data.length - 1];
+        }
+        return this.instance(result, this.injections);
+      },
+      finder: function() {
+        return new HSFinder(this.data, this.instance.bind(this), this.injections);
+      }
+    };
+
+    return HomeScreen;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Item, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  Item = (function(_super) {
+    __extends(Item, _super);
+
+    function Item() {
+      _ref = Item.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    Item.register('spBatch.Item', {
+      inject: ['$hotel', 'Workflow']
+    });
+
+    Item.batchKey('items');
+
+    Item.attributes('id', 'title', 'teaser', 'content', 'page_ids', 'category_id', 'image_url', 'link_url', 'link_text', 'prices', 'workflow', 'visible');
+
+    Item.hasMany('pages', {
+      "class": 'Page',
+      key: 'page_ids'
+    });
+
+    Item.prototype.initialize = function() {
+      var name, _i, _len, _ref1, _results;
+      _ref1 = ['price', 'htmlContent'];
+      _results = [];
+      for (_i = 0, _len = _ref1.length; _i < _len; _i++) {
+        name = _ref1[_i];
+        _results.push(this[name] = this[name].bind(this));
+      }
+      return _results;
+    };
+
+    Item.prototype.price = function() {
+      var currencyId, price, _i, _len, _ref1;
+      currencyId = this.injections.$hotel.currency.id;
+      _ref1 = this.prices;
+      for (_i = 0, _len = _ref1.length; _i < _len; _i++) {
+        price = _ref1[_i];
+        if (price.currency_id === currencyId) {
+          return price;
+        }
+      }
+      return null;
+    };
+
+    Item.prototype.htmlContent = function() {
+      var _ref1;
+      return (_ref1 = this.content) != null ? typeof _ref1.replace === "function" ? _ref1.replace("\n", '<br />') : void 0 : void 0;
+    };
+
+    Item.prototype.buttonText = function() {
+      var _base;
+      return typeof (_base = this.injections.Workflow.find(this.workflow)).buttonText === "function" ? _base.buttonText() : void 0;
+    };
+
+    Item.prototype.workflowRecord = function() {
+      return this.injections.Workflow.find(this.workflow);
+    };
+
+    return Item;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Hotel;
+
+  Hotel = (function() {
+    function Hotel($batch, $q) {
+      var deferred,
+        _this = this;
+      deferred = $q.defer();
+      this.promise = deferred.promise;
+      $batch.promise().then(function(batch) {
+        var h;
+        h = batch.hotel;
+        _this.code = h.code;
+        _this.currency = h.currency;
+        _this.currency.code = _this.currency.code.toLowerCase();
+        _this.locales = h.hotel_locales.sort(function(a, b) {
+          return a.position - b.position;
+        });
+        _this.manifest_version = h.manifest_version;
+        _this.id = h.id;
+        _this.pin = h.pin;
+        _this.name = h.name;
+        _this.theme = h.theme;
+        _this.timezone = h.timezone;
+        _this.rooms = $batch.get().rooms;
+        _this.device_orientation = h.device_orientation;
+        _this.uuid = h.uuid;
+        _this.stylesheet = h.stylesheet;
+        return deferred.resolve(_this);
+      });
+    }
+
+    Hotel.prototype.getDefaultLocale = function() {
+      var _ref;
+      return (_ref = this.locales[0]) != null ? _ref.locale_key : void 0;
+    };
+
+    return Hotel;
+
+  })();
+
+  angular.module('spBatch').service('$hotel', ['$batch', '$q', Hotel]);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Room, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  Room = (function(_super) {
+    __extends(Room, _super);
+
+    function Room() {
+      _ref = Room.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    Room.register('spBatch.Room', {
+      inject: ['$q', '$session'],
+      localized: false
+    });
+
+    Room.batchKey('rooms');
+
+    Room.attributes('id', 'code');
+
+    return Room;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var App, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  App = (function(_super) {
+    __extends(App, _super);
+
+    function App() {
+      _ref = App.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    App.register('spBatch.App', {
+      inject: ['$q', '$session'],
+      localized: false
+    });
+
+    App.batchKey('apps');
+
+    App.attributes('id', 'app_versions', 'package_name');
+
+    return App;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Locale, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  Locale = (function(_super) {
+    __extends(Locale, _super);
+
+    function Locale() {
+      _ref = Locale.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    Locale.register('spBatch.Locale', {
+      localized: false
+    });
+
+    Locale.batchKey('locales');
+
+    Locale.attributes('id');
+
+    return Locale;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Survey, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  Survey = (function(_super) {
+    __extends(Survey, _super);
+
+    function Survey() {
+      _ref = Survey.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    Survey.register('spBatch.Survey', {
+      inject: ['Question']
+    });
+
+    Survey.batchKey('surveys');
+
+    Survey.attributes('id', 'category_id', 'title', 'content', 'question_ids');
+
+    Survey.hasMany('questions', {
+      "class": 'Question',
+      key: 'question_ids'
+    });
+
+    return Survey;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Question, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  Question = (function(_super) {
+    __extends(Question, _super);
+
+    function Question() {
+      _ref = Question.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    Question.register('spBatch.Question');
+
+    Question.batchKey('questions');
+
+    Question.attributes('id', 'clean_type', 'title', 'rows', 'values', 'range', 'survey_id', 'reverse', 'optional');
+
+    Question.prototype.initialize = function() {
+      return this.resetError();
+    };
+
+    Question.prototype.resetError = function() {
+      return this._hasError = false;
+    };
+
+    Question.prototype.setError = function() {
+      return this._hasError = true;
+    };
+
+    Question.prototype.hasError = function() {
+      return this._hasError;
+    };
+
+    return Question;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var View, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  View = (function(_super) {
+    __extends(View, _super);
+
+    function View() {
+      _ref = View.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    View.register('spBatch.View');
+
+    View.batchKey('views');
+
+    View.attributes('classes', 'code', 'content', 'id');
+
+    View.primaryKey('code');
+
+    return View;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var Workflow, _ref,
+    __hasProp = {}.hasOwnProperty,
+    __extends = function(child, parent) { for (var key in parent) { if (__hasProp.call(parent, key)) child[key] = parent[key]; } function ctor() { this.constructor = child; } ctor.prototype = parent.prototype; child.prototype = new ctor(); child.__super__ = parent.prototype; return child; };
+
+  Workflow = (function(_super) {
+    __extends(Workflow, _super);
+
+    function Workflow() {
+      _ref = Workflow.__super__.constructor.apply(this, arguments);
+      return _ref;
+    }
+
+    Workflow.register('spBatch.Workflow', {
+      inject: ['$q', '$session', '$translate'],
+      localized: false
+    });
+
+    Workflow.primaryKey('code');
+
+    Workflow.batchKey('workflows');
+
+    Workflow.attributes('id', 'name', 'code', 'definition', 'workflow_options');
+
+    Workflow.prototype.jsDef = function() {
+      return this._jsDef != null ? this._jsDef : this._jsDef = eval(this.definition);
+    };
+
+    Workflow.prototype.jsOpts = function() {
+      return this._jsOpts != null ? this._jsOpts : this._jsOpts = eval(this.workflow_options);
+    };
+
+    Workflow.prototype.buttonText = function() {
+      var $translate, locale, options, text, _ref1;
+      options = this.jsOpts();
+      locale = this.injections.$batch.locale;
+      text = options != null ? (_ref1 = options.itemButtonText) != null ? _ref1[locale] : void 0 : void 0;
+      $translate = this.injections.$translate;
+      return text != null ? text : $translate('frontend.iteminformation.information.moreinfo');
+    };
+
+    return Workflow;
+
+  })(SPBase.Model.Base);
+
+}).call(this);
+
+(function() {
+  angular.module('spBatch').factory('api.room', function($session) {
+    return {
+      get: function() {
+        var options;
+        options = {
+          url: '/devices/room',
+          method: "GET"
+        };
+        return $session.http(options);
+      },
+      change: function(uuid, newRoomId) {
+        var options;
+        options = {
+          url: '/devices/change_room',
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          },
+          data: $.param({
+            room_id: newRoomId,
+            uuid: uuid
+          })
+        };
+        return $session.http(options);
+      }
+    };
+  });
+
+}).call(this);
+
+(function() {
+  angular.module('spBatch').factory('api.authentication', function($session) {
+    return {
+      pin: function(uuid, pin) {
+        var options;
+        options = {
+          url: '/authenticate/pin',
+          method: "POST",
+          dataType: 'json',
+          data: {
+            uuid: uuid,
+            pin: pin
+          }
+        };
+        return $session.http(options);
+      }
+    };
+  });
+
+}).call(this);
+
+(function() {
+  'use strict';
+  angular.module('spBatch').factory('api.push', function($session) {
+    return {
+      setSeen: function(id, options) {
+        if (options == null) {
+          options = {};
+        }
+        return $session.http({
+          url: "/devices/push/seen/" + id,
+          method: "POST",
+          data: {
+            reason: options.reason
+          }
+        });
+      },
+      setIgnored: function(id, options) {
+        if (options == null) {
+          options = {};
+        }
+        return $session.http({
+          url: "/devices/push/ignored/" + id,
+          method: "POST",
+          data: {
+            reason: options.reason
+          }
+        });
+      }
+    };
+  });
+
+}).call(this);
+
+(function() {
+  angular.module('spBatch').factory('api.feedback', function($session) {
+    return {
+      send: function(categoryId, data) {
+        var options;
+        options = {
+          url: '/devices/feedback',
+          method: "POST",
+          data: {
+            feedback: {
+              category_id: categoryId,
+              content: data
+            }
+          }
+        };
+        return $session.http(options);
+      }
+    };
+  });
+
+}).call(this);
+
+(function() {
+  angular.module('spBatch').factory('surveyApi', function($session) {
+    return {
+      send: function(surveyId, answers) {
+        return $session.http({
+          url: "/devices/survey/" + surveyId + "/answers",
+          method: "POST",
+          data: {
+            answers: answers
+          }
+        });
+      }
+    };
+  });
+
+}).call(this);
+
+(function() {
+  var Analytics, app;
+
+  app = angular.module('spAnalytics', []);
+
+  Analytics = (function() {
+    function Analytics(prefix) {
+      this.prefix = prefix;
+    }
+
+    Analytics.prototype.trackPage = function(page) {
+      if (page[0] === '/') {
+        page = page.slice(1);
+      }
+      ga('set', 'page', "" + this.prefix + "/" + page);
+      return ga('send', 'pageview');
+    };
+
+    return Analytics;
+
+  })();
+
+  app.provider("$analytics", function() {
+    this.prefix = null;
+    this.setPrefix = function(prefix) {
+      this.prefix = prefix;
+      if (this.prefix[0] !== '/') {
+        return this.prefix = "/" + this.prefix;
+      }
+    };
+    this.$get = function() {
+      return new Analytics(this.prefix);
+    };
+    return this;
+  });
+
+}).call(this);
+
+(function() {
+  'use strict';
+  var app;
+
+  app = angular.module('spFilters', []);
+
+  app.provider('prependHost', function() {
+    var host;
+    host = "";
+    this.setHost = function(_host) {
+      return host = _host;
+    };
+    this.$get = function() {
+      return {
+        to: function(path) {
+          return host + path;
+        }
+      };
+    };
+    return this;
+  });
+
+  app.filter('prependhost', function(prependHost) {
+    return function(path) {
+      if (path) {
+        return prependHost.to(path);
+      } else {
+        return '';
+      }
+    };
+  });
+
+  app.filter('newlines', function() {
+    return function(text) {
+      if (text != null) {
+        return text.replace(/\n/g, '<br/>');
+      }
+    };
+  });
+
+  app.provider('currencyFilterConfig', function() {
+    var code, symbol, text,
+      _this = this;
+    text = "";
+    symbol = "";
+    code = "";
+    this.set = function(_text, _symbol, _code) {
+      text = _text;
+      symbol = _symbol;
+      return code = _code;
+    };
+    this.$get = function() {
+      return {
+        get: function() {
+          return {
+            text: text,
+            symbol: symbol,
+            code: code
+          };
+        },
+        set: function() {
+          return _this.set.apply(_this, arguments);
+        }
+      };
+    };
+    return this;
+  });
+
+  app.filter('currencyFormat', function(currencyFilterConfig) {
+    return function(amount, format) {
+      var config;
+      if (format == null) {
+        format = '#price# #code#';
+      }
+      config = currencyFilterConfig.get();
+      return format.replace('#price#', parseFloat(amount).toFixed(2)).replace('#code#', config.code.toUpperCase()).replace('#symbol#', config.symbol);
+    };
+  });
+
+}).call(this);
