@@ -1,5 +1,5 @@
 {
-  "x-cache-status": "MISS",
+  "x-cache-status": "HIT",
   "x-cache": "Miss from cloudfront",
   "x-amz-version-id": "null",
   "x-amz-server-side-encryption": "AES256",
