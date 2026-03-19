@@ -6952,6 +6952,12 @@
   flex: 0;
   margin-bottom: 10px;
 }
+.sui-ted .diglett__label-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
 .sui-ted .diglett__label-text {
   display: block;
   margin-bottom: 10px;
